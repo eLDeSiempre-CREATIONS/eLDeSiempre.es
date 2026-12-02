@@ -15,7 +15,7 @@ export function renderGlobalModals() {
     </div>
 
     <div id="cookie-banner" role="region" aria-label="Aviso de cookies" hidden>
-      <p>Utilizamos cookies propias y de terceros (Matomo) para analizar el tráfico. Puedes aceptarlas o rechazarlas. <a href="#" data-open-modal="modal-legal">Más información</a>.</p>
+      <p>Utilizamos cookies técnicas y analítica Matomo propia. Puedes aceptar o rechazar las analíticas. <a href="#" data-open-modal="modal-legal">Más información</a>.</p>
       <div class="cookie-actions">
         <button class="btn-secondary" type="button" data-action="rechazar-cookies">Rechazar</button>
         <button class="btn-primary" type="button" data-action="aceptar-cookies">Aceptar</button>

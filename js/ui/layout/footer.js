@@ -46,6 +46,7 @@ export function renderFooter() {
       <div class="footer-col">
         <h3>./directorio</h3>
         <ul class="footer-links">
+          <li><a href="rutas.html">Rutas de aprendizaje</a></li>
           <li><a href="biblioteca.html">Biblioteca</a></li>
           <li><a href="herramientas.html">Herramientas</a></li>
           <li><a href="index.html#rutas">Guías</a></li>

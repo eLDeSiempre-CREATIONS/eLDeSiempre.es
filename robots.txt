@@ -1,11 +1,6 @@
 User-agent: *
 Allow: /
 
-Disallow: /admin.html
-Disallow: /perfil.html
-Disallow: /reset.html
-Disallow: /js/
-Disallow: /partials/
-Disallow: /api/
+Disallow: /_trash/
 
 Sitemap: https://eldesiempre.es/sitemap.xml

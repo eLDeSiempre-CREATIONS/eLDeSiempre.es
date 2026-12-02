@@ -3,7 +3,6 @@ export const NAV_ITEMS = Object.freeze([
   { id: 'rutas', label: 'Rutas', href: 'rutas.html', description: 'Rutas de aprendizaje secuenciales' },
   { id: 'biblioteca', label: 'Biblioteca', href: 'biblioteca.html', description: 'Directorio de recursos' },
   { id: 'herramientas', label: 'Herramientas', href: 'herramientas.html', description: 'Laboratorio interactivo' },
-  { id: 'guias', label: 'Guías', href: 'index.html#rutas', description: 'Rutas y guías' },
   { id: 'contacto', label: 'Contacto', href: 'contacto.html', description: 'Contacto y soporte' },
 ]);
 

@@ -1,4 +1,5 @@
 import { CONFIG } from '../core/config.js';
+import { initMatomo } from '../core/analytics.js';
 import { $ } from '../core/dom.js';
 import { abrirModal, syncBodyLock } from '../core/modal.js';
 
@@ -39,12 +40,19 @@ export function aceptarDisclaimer() {
 
 export function aceptarCookies(aceptadas) {
   localStorage.setItem(CONFIG.STORAGE_KEYS.cookies, aceptadas ? 'true' : 'false');
+  localStorage.setItem(CONFIG.STORAGE_KEYS.matomoConsent, aceptadas ? 'true' : 'false');
   const banner = $('#cookie-banner');
   if (banner) banner.hidden = true;
 
   if (!aceptadas && typeof window._paq !== 'undefined') {
+    window._paq.push(['requireConsent']);
     window._paq.push(['disableCookies']);
     window._paq.push(['forgetUser']);
+    window._paq.push(['forgetConsentGiven']);
+  } else if (aceptadas) {
+    initMatomo().catch((error) => {
+      console.warn(error.message);
+    });
   }
 }
 

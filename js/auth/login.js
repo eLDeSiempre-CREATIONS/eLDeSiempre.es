@@ -23,6 +23,13 @@ function redirectTarget() {
 export function initLogin() {
   const formLogin = $('#form-login');
   const formRegistro = $('#form-registro');
+  const params = new URLSearchParams(window.location.search);
+  if (params.get('magic_2fa') === '1') {
+    mostrarToast('Este enlace no basta para una cuenta con 2FA. Inicia sesión con tu contraseña y verifica el segundo factor.', 'error');
+    params.delete('magic_2fa');
+    const query = params.toString();
+    window.history.replaceState({}, document.title, `${window.location.pathname}${query ? `?${query}` : ''}${window.location.hash}`);
+  }
 
   const showLogin = () => {
     if (formLogin) formLogin.hidden = false;

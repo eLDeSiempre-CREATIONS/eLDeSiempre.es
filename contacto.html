@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <meta name="description" content="¿Tienes alguna duda, sugerencia o has encontrado un error? Contacta directamente con el administrador de eLDeSiempre.">
+    <meta name="description" content="Contacta con eLDeSiempre para dudas, propuestas o errores de los recursos y herramientas. Recibe soporte directo sobre el proyecto y su contenido.">
     <meta name="robots" content="index, follow">
     <meta property="og:site_name" content="eLDeSiempre">
     <meta property="og:title" content="Contacto">
@@ -21,20 +21,30 @@
     <meta name="theme-color" content="#090909">
     <meta http-equiv="Content-Security-Policy" content="default-src 'self' https://api.eldesiempre.es https://matomo.eldesiempre.es https://cdn.jsdelivr.net https://fonts.googleapis.com https://fonts.gstatic.com https://osintframework.com https://ipwho.is https://api.allorigins.win https://dns.google https://api.macvendors.com https://services.nvd.nist.gov https://cve.circl.lu; style-src 'self' 'unsafe-inline' https://www.nerdfonts.com https://fonts.googleapis.com https://cdn.jsdelivr.net; script-src 'self' https://cdn.jsdelivr.net https://matomo.eldesiempre.es; img-src 'self' data: https:; font-src 'self' https://www.nerdfonts.com https://fonts.gstatic.com; frame-src https://osintframework.com; object-src 'none'; base-uri 'self'; form-action 'self'">
     <link rel="canonical" href="https://eldesiempre.es/contacto.html">
-    <title>Contacto | eLDeSiempre.es</title>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "ContactPage",
+      "name": "Contacto y soporte",
+      "url": "https://eldesiempre.es/contacto.html",
+      "inLanguage": "es"
+    }
+    </script>
+    <title>Contacto y soporte — Eldesiempre</title>
     <link rel="icon" type="image/png" href="assets/logo.png">
     <link rel="stylesheet" href="styles.css">
-    
+    <link rel="manifest" href="manifest.webmanifest">
+
 </head>
 <body data-page="contacto">
     <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
-    
+
     <header id="site-header" class="site-header"></header>
     <div id="site-terminal" class="site-terminal"></div>
     <main id="main-content" class="container page-main">
 
         <div class="terminal-eyebrow">root@eldesiempre:/contacto# <span>mail -s contacto</span></div>
-        <h2>Contacto</h2>
+        <h1>Contacto</h1>
         <p class="section-intro">¿Tienes alguna consulta o has encontrado un error? Escríbenos.</p>
 
         <form class="contact-form" id="form-contacto">
@@ -61,7 +71,7 @@
             <button type="submit" class="btn-primary form-submit">Enviar mensaje</button>
             <div id="contact-result" class="tool-result" aria-live="polite" hidden></div>
         </form>
-        
+
     </main>
     <footer id="site-footer" class="site-footer"></footer>
     <div id="site-modals"></div>

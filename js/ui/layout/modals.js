@@ -14,14 +14,6 @@ export function renderGlobalModals() {
       </div>
     </div>
 
-    <div id="cookie-banner" role="region" aria-label="Aviso de cookies" hidden>
-      <p>Utilizamos cookies técnicas y analítica Matomo propia. Puedes aceptar o rechazar las analíticas. <a href="#" data-open-modal="modal-legal">Más información</a>.</p>
-      <div class="cookie-actions">
-        <button class="btn-secondary" type="button" data-action="rechazar-cookies">Rechazar</button>
-        <button class="btn-primary" type="button" data-action="aceptar-cookies">Aceptar</button>
-      </div>
-    </div>
-
     <div class="modal-overlay" id="modal-legal" role="dialog" aria-modal="true" aria-labelledby="legal-title">
       <div class="modal-content">
         <button class="close-btn" type="button" data-close-modal="modal-legal" aria-label="Cerrar">×</button>
@@ -32,7 +24,7 @@ export function renderGlobalModals() {
           <h3>2. Política de Privacidad (RGPD)</h3>
           <p>Los datos del formulario de contacto se usan exclusivamente para responderte. Los datos de registro se usan para gestionar tu cuenta. Puedes ejercer tus derechos enviando un correo a <strong>contacto@eldesiempre.es</strong>.</p>
           <h3>3. Política de Cookies</h3>
-          <p>Esta web utiliza cookies técnicas (para el inicio de sesión) y cookies analíticas (proporcionadas por Matomo, alojado en nuestros propios servidores). Puedes rechazar las analíticas sin que afecte al funcionamiento.</p>
+          <p>Este sitio no utiliza cookies analíticas ni herramientas de seguimiento. El inicio de sesión puede utilizar almacenamiento técnico necesario para mantener la sesión.</p>
           <h3>4. Auditoría de Uso Interno</h3>
           <p>Para garantizar la seguridad, registramos el uso de las herramientas y formularios públicos. Estos registros incluyen IP, fecha/hora y acción realizada. Los registros se envían a un canal privado de Discord y no se comparten con terceros. Conservación máxima: 90 días.</p>
         </div>

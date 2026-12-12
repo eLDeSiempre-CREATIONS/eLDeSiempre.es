@@ -1,6 +1,11 @@
+# robots.txt para eLDeSiempre.es
 User-agent: *
 Allow: /
 
 Disallow: /_trash/
+Disallow: /api/
+Disallow: /admin.html
+Disallow: /perfil.html
+Disallow: /reset.html
 
 Sitemap: https://eldesiempre.es/sitemap.xml

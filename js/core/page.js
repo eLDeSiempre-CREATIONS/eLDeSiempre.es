@@ -7,7 +7,6 @@ import { comprobarSesion } from '../auth/session.js';
 import { mostrarToast } from './toast.js';
 import { syncBodyLock } from './modal.js';
 import { initAllTools } from '../tools/index.js';
-import { initMatomo } from './analytics.js';
 
 export function hideCurtain() {
   const curtain = document.getElementById('curtain');
@@ -31,9 +30,6 @@ export async function initPage({
   onReady = null,
 } = {}) {
   const { route } = mountLayout({ page });
-  initMatomo().catch((error) => {
-    console.warn(error.message);
-  });
 
   inicializarTema();
   initDisclaimer();

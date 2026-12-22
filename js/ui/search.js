@@ -83,7 +83,7 @@ function renderResults(results, query) {
   }
 
   container.innerHTML = results.slice(0, 20).map((item) => `
-    <a class="search-result" href="${item.url}" data-close-modal="modal-global-search">
+    <a class="search-result" href="${escapeHTML(item.url)}" data-close-modal="modal-global-search">
       <span class="search-result-title">${escapeHTML(item.title)}</span>
       <span class="search-result-type">${escapeHTML(item.type)}</span>
       <span class="search-result-desc">${escapeHTML(item.description || '')}</span>

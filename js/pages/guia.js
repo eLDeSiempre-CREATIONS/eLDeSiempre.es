@@ -5,6 +5,22 @@ import { $ } from '../core/dom.js';
 import { sanitizeHTML } from '../core/sanitize.js';
 import { getLevelBadgeClass } from '../core/badges.js';
 
+function setGuideMeta(url, title) {
+  const canonical = document.querySelector('link[rel="canonical"]');
+  if (canonical) canonical.href = url;
+  const ogUrl = document.querySelector('meta[property="og:url"]');
+  if (ogUrl) ogUrl.content = url;
+  const ogTitle = document.querySelector('meta[property="og:title"]');
+  if (ogTitle) ogTitle.content = title;
+  const twitterTitle = document.querySelector('meta[name="twitter:title"]');
+  if (twitterTitle) twitterTitle.content = title;
+}
+
+function markNoIndex() {
+  const robots = document.querySelector('meta[name="robots"]');
+  if (robots) robots.content = 'noindex, follow';
+}
+
 function showMessage(container, title, message, action) {
   container.innerHTML = '';
   const heading = document.createElement('h2');
@@ -31,6 +47,7 @@ initPage({
     const contenidoElement = $('#guia-contenido');
 
     if (!guiaId) {
+      markNoIndex();
       showMessage(contenidoElement, 'Error 404', 'No se ha especificado ninguna guía.');
       return;
     }
@@ -39,7 +56,10 @@ initPage({
       const result = await http.get(`${CONFIG.ENDPOINTS.obtenerGuia}?id=${encodeURIComponent(guiaId)}`);
       if (!result.success) throw new Error(result.message || 'Guía no encontrada.');
 
-      document.title = `${result.data.titulo} | eLDeSiempre.es`;
+      const titulo = result.data.titulo || 'Guía';
+      const canonicalUrl = `https://eldesiempre.es/guia.html?id=${encodeURIComponent(guiaId)}`;
+      document.title = `${titulo} | eLDeSiempre.es`;
+      setGuideMeta(canonicalUrl, titulo);
       tituloElement.textContent = result.data.titulo;
       contenidoElement.innerHTML = sanitizeHTML(result.data.contenido);
 
@@ -49,6 +69,7 @@ initPage({
         nivelElement.className = `badge ${getLevelBadgeClass(result.data.nivel)}`;
       }
     } catch (error) {
+      markNoIndex();
       if (error.status === 403) {
         if (tituloElement) tituloElement.textContent = 'Contenido protegido';
         showMessage(contenidoElement, 'Contenido protegido', error.message || 'Debes iniciar sesión para leer esta guía.', {

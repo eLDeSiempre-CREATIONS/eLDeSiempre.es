@@ -55,7 +55,7 @@ export async function initProfile() {
       }
     }
   } catch (e) {
-    mostrarToast('Error al cargar perfil. Revisa tu conexiÃ³n.', 'error');
+    mostrarToast('Error al cargar perfil. Revisa tu conexión.', 'error');
   }
 
   const formPerfil = $('#form-perfil');
@@ -87,7 +87,7 @@ export async function initProfile() {
   if (btnConfirmTotp) {
     btnConfirmTotp.addEventListener('click', async () => {
       const codigo = $('#totp-codigo').value;
-      if(!codigo) return mostrarToast("Introduce el cÃ³digo", "error");
+      if(!codigo) return mostrarToast("Introduce el código", "error");
       
       try {
         const result = await http.post(CONFIG.ENDPOINTS.confirmar2FATOTP, { codigo });
@@ -131,7 +131,7 @@ async function iniciar2FATOTP() {
       if (container && /^data:image\/(png|jpe?g|gif|webp|svg\+xml)(;base64|;utf8)?,/i.test(qr)) {
         const image = document.createElement('img');
         image.src = qr;
-        image.alt = 'CÃ³digo QR para configurar 2FA';
+        image.alt = 'Código QR para configurar 2FA';
         image.className = 'qr-image';
         container.replaceChildren(image);
       }

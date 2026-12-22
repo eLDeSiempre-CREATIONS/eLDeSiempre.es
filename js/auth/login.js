@@ -25,7 +25,8 @@ export function initLogin() {
   const formRegistro = $('#form-registro');
   const params = new URLSearchParams(window.location.search);
   if (params.get('magic_2fa') === '1') {
-    mostrarToast('Este enlace no basta para una cuenta con 2FA. Inicia sesión con tu contraseña y verifica el segundo factor.', 'error');
+    mostrarToast('Verifica el segundo factor para completar el acceso.', 'success');
+    abrirModal('modal-2fa');
     params.delete('magic_2fa');
     const query = params.toString();
     window.history.replaceState({}, document.title, `${window.location.pathname}${query ? `?${query}` : ''}${window.location.hash}`);

@@ -19,7 +19,7 @@ export const estructuraHerramientas = {
     herramientas: [
       { id: 'hash', titulo: 'Analizador de Hash', desc: 'Pega un hash para identificar qué algoritmo se usó (MD5, SHA-1, SHA-256). Útil para verificar la integridad de archivos descargados.', ideal: 'Análisis de integridad.' },
       { id: 'ssl', titulo: 'Analizador SSL/TLS', desc: 'Comprueba si el certificado de seguridad de un sitio web es válido y está correctamente configurado.', ideal: 'Auditar seguridad de servidores.' },
-      { id: 'http-headers', titulo: 'Inspector de Cabeceras HTTP', desc: 'Analiza las cabeceras de seguridad que envía un servidor web. Detecta si faltan protecciones contra ataques comunes.', ideal: 'Auditar configuraciones web.' },
+      { id: 'http-headers', titulo: 'Comprobador de Estado HTTP', desc: 'Consulta el código de estado HTTP de una URL mediante un proxy CORS. No muestra las cabeceras completas del servidor destino.', ideal: 'Comprobar la respuesta de una URL.' },
       { id: 'canary', titulo: 'Canary Tokens', desc: 'Genera trampas de intrusión: enlaces, DNS, claves AWS, documentos y códigos QR que avisan cuando alguien los abre o utiliza.', ideal: 'Detectar accesos no autorizados.' }
     ]
   },
@@ -70,7 +70,7 @@ export const estructuraHerramientas = {
     desc: "Analiza la seguridad de tu conexión y protocolos de red.",
     herramientas: [
       { id: 'wifi', titulo: 'Analizador de Red Wi-Fi', desc: 'Analiza la calidad y seguridad de tu conexión actual, detecta si usas WPA2 o WPA3 y comprueba tu velocidad.', ideal: 'Saber si tu red doméstica es segura.' },
-      { id: 'dns', titulo: 'Fuga de DNS (DNS Leak)', desc: 'Comprueba si tu proveedor de internet está filtrando tu tráfico real o si tu VPN está funcionando correctamente.', ideal: 'Verificar privacidad de VPN.' },
+      { id: 'dns', titulo: 'IP pública y proveedor', desc: 'Muestra la IP pública, el ISP y la organización detectados por servicios externos. No es una prueba de fuga de DNS de VPN.', ideal: 'Comprobar tu IP y proveedor.' },
       { id: 'robots', titulo: 'Analizador de Robots.txt', desc: 'Descubre qué directorios y archivos está intentando ocultar un sitio web a los motores de búsqueda.', ideal: 'Reconocimiento web (OSINT).' },
       { id: 'ua', titulo: 'Analizador User-Agent', desc: 'Descubre qué sistema operativo, navegador y motor está usando tu dispositivo.', ideal: 'Pruebas de compatibilidad web.' }
     ],

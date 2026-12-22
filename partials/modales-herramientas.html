@@ -90,7 +90,8 @@
 <div class="modal-overlay" id="modal-http-headers" role="dialog" aria-modal="true" aria-labelledby="headers-title">
   <div class="modal-content">
     <button class="close-btn" type="button" data-close-modal="modal-http-headers" aria-label="Cerrar">×</button>
-    <h2 id="headers-title">Inspector de Cabeceras HTTP</h2>
+    <h2 id="headers-title">Comprobador de Estado HTTP</h2>
+    <p class="tool-help">Consultar el código de estado HTTP de una URL mediante un proxy CORS. No muestra las cabeceras completas del servidor destino.</p>
     <label class="tool-label" for="header-url">URL</label>
     <input type="url" id="header-url" class="tool-input" placeholder="Ej: https://eldesiempre.es">
     <button class="btn-primary tool-submit" type="button" data-tool-action="analizarHeaders">Analizar</button>
@@ -294,9 +295,9 @@
 <div class="modal-overlay" id="modal-dns" role="dialog" aria-modal="true" aria-labelledby="dns-title">
   <div class="modal-content">
     <button class="close-btn" type="button" data-close-modal="modal-dns" aria-label="Cerrar">×</button>
-    <h2 id="dns-title">Fuga de DNS</h2>
-    <p class="tool-help">Comprueba la IP pública y el proveedor que ven los servicios externos.</p>
-    <button class="btn-primary tool-submit" type="button" data-tool-action="analizarDNS">Comprobar mi DNS</button>
+    <h2 id="dns-title">IP pública y proveedor</h2>
+    <p class="tool-help">Comprueba la IP pública, el ISP y la organización que ven los servicios externos. No es una prueba de fuga de DNS de VPN.</p>
+    <button class="btn-primary tool-submit" type="button" data-tool-action="analizarDNS">Comprobar</button>
     <div id="dns-result" class="tool-result tool-result--left" aria-live="polite"></div>
   </div>
 </div>

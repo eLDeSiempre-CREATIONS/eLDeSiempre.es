@@ -7,15 +7,26 @@ export const analizarHeaders = async () => {
   if (!result) return;
   if (!url) return mostrarToast('Introduce una URL', 'error');
 
+  const normalized = (url.startsWith('http') ? url : `https://${url}`).replace(/\/$/, '');
   result.textContent = 'Analizando...';
   try {
-    const response = await fetch(`https://api.allorigins.win/get?url=${encodeURIComponent(url)}`);
+    const response = await fetch(`https://api.allorigins.win/get?url=${encodeURIComponent(normalized)}`);
     const data = await response.json();
     const status = data?.status?.http_code;
-    result.textContent = status ? `Estado HTTP: ${Number(status)}` : 'No se pudo obtener el estado.';
-    result.style.color = status ? 'var(--neon-gold)' : 'var(--danger)';
+    const contentType = data?.status?.content_type;
+    if (status) {
+      result.textContent = [
+        `Estado HTTP: ${Number(status)}`,
+        contentType ? `Tipo de contenido: ${String(contentType)}` : '',
+        'Nota: el proxy CORS no expone todas las cabeceras del servidor destino.',
+      ].filter(Boolean).join('\n');
+      result.style.color = 'var(--neon-gold)';
+    } else {
+      result.textContent = 'No se pudo obtener el estado HTTP.';
+      result.style.color = 'var(--danger)';
+    }
   } catch {
-    result.textContent = 'Error.';
+    result.textContent = 'Error al consultar el estado HTTP.';
     result.style.color = 'var(--danger)';
   }
 };

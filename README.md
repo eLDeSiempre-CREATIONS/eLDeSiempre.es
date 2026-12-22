@@ -34,7 +34,6 @@ El proyecto está construido priorizando el rendimiento extremo, la seguridad y 
 *   **Backend:** API RESTful desarrollada en **PHP 8.5** (Nginx + PHP 8.5-FPM) alojada en un VPS propio. Respuestas JSON estrictas.
 *   **Base de Datos:** MySQL, utilizando **PDO con Prepared Statements** y un diseño relacional jerárquico (Categorías con `parent_id`).
 *   **App Móvil:** WebView nativo de Android (Kotlin) con pantalla completa inmersiva (En desarrollo).
-*   **Analítica:** Matomo autoalojado en Docker, garantizando el 100% de privacidad.
 *   **Control:** Alertas y notificaciones centralizadas en un canal privado de Discord mediante Webhooks.
 
 #### 🔒 Medidas de Seguridad Implementadas

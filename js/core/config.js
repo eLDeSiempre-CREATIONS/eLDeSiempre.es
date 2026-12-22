@@ -1,12 +1,9 @@
 export const CONFIG = Object.freeze({
   API_URL: 'https://api.eldesiempre.es',
   APP_NAME: 'eLDeSiempre',
-  PUBLIC_CONFIG_URL: 'https://api.eldesiempre.es/config_publica.php',
   STORAGE_KEYS: Object.freeze({
     theme: 'tema',
     disclaimer: 'disclaimerAceptado',
-    cookies: 'cookiesAceptadas',
-    matomoConsent: 'matomoConsent',
     cveCache: 'cve_cache_v1',
   }),
   TOAST_DURATION: 4000,

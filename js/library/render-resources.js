@@ -117,7 +117,7 @@ function renderFlipperContent(container, category, root) {
         <div class="flipper-branch">├── 📁 recon-local-mac/ <span>(Recon local macOS)</span></div>
         <div class="flipper-branch">└── 📁 chromeos/ <span>(ChromeOS)</span></div>
       </div>
-      <p class="terminal-note">Usa estos payloads únicamente en dispositivos propios o con autorización. Instrucciones completas en el <a href="FlipperZero/payload/README.md">README del payload</a>.</p>
+      <p class="terminal-note">Usa estos payloads únicamente en dispositivos propios o con autorización. Consulta el README oficial del proyecto para instrucciones completas.</p>
     `)}
   `;
 }

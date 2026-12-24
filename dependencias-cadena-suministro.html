@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="description" content="Una aplicación hereda riesgos de bibliotecas, imágenes base, acciones de CI y servicios externos · Guía de eLDeSiempre.">
+    <meta name="robots" content="index, follow">
+    <meta property="og:site_name" content="eLDeSiempre">
+    <meta property="og:locale" content="es_ES">
+    <meta property="og:title" content="Dependencias y cadena de suministro de software | eLDeSiempre">
+    <meta property="og:description" content="Una aplicación hereda riesgos de bibliotecas, imágenes base, acciones de CI y servicios externos · Guía de eLDeSiempre.">
+    <meta property="og:image" content="https://eldesiempre.es/assets/portada.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:url" content="https://eldesiempre.es/dependencias-cadena-suministro.html">
+    <meta property="og:type" content="article">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@eLDeSiempre_TTV">
+    <meta name="twitter:title" content="Dependencias y cadena de suministro de software | eLDeSiempre">
+    <meta name="twitter:description" content="Una aplicación hereda riesgos de bibliotecas, imágenes base, acciones de CI y servicios externos · Guía de eLDeSiempre.">
+    <meta name="twitter:image" content="https://eldesiempre.es/assets/portada.jpg">
+    <meta name="theme-color" content="#090909">
+    <link rel="canonical" href="https://eldesiempre.es/dependencias-cadena-suministro.html">
+    <link rel="alternate" hreflang="es" href="https://eldesiempre.es/dependencias-cadena-suministro.html">
+    <link rel="alternate" hreflang="x-default" href="https://eldesiempre.es/dependencias-cadena-suministro.html">
+    <script type="application/ld+json">
+    {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://eldesiempre.es/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Guías",
+          "item": "https://eldesiempre.es/guias.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Dependencias y cadena de suministro de software",
+          "item": "https://eldesiempre.es/dependencias-cadena-suministro.html"
+        }
+      ]
+    },
+    {
+      "@type": "TechArticle",
+      "@id": "https://eldesiempre.es/dependencias-cadena-suministro.html#article",
+      "headline": "Dependencias y cadena de suministro de software",
+      "description": "Una aplicación hereda riesgos de bibliotecas, imágenes base, acciones de CI y servicios externos · Guía de eLDeSiempre.",
+      "inLanguage": "es",
+      "isAccessibleForFree": true,
+      "dateModified": "2026-12-22",
+      "url": "https://eldesiempre.es/dependencias-cadena-suministro.html",
+      "mainEntityOfPage": "https://eldesiempre.es/dependencias-cadena-suministro.html",
+      "articleSection": "Intermedio",
+      "publisher": {
+        "@id": "https://eldesiempre.es/#organization"
+      },
+      "isPartOf": {
+        "@id": "https://eldesiempre.es/#website"
+      }
+    }
+  ]
+}
+    </script>
+    <title>Dependencias y cadena de suministro de software | eLDeSiempre</title>
+    <link rel="icon" type="image/png" href="assets/logo.png">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="manifest" href="manifest.webmanifest">
+</head>
+<body data-page="guia" data-guia-slug="dependencias-cadena-suministro">
+    <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+
+    <header id="site-header" class="site-header"></header>
+    <div id="site-terminal" class="site-terminal"></div>
+    <main id="main-content" class="container page-main">
+        <nav class="guide-breadcrumbs" aria-label="Migas de pan">
+            <a href="index.html">Inicio</a> <span aria-hidden="true">/</span>
+            <a href="guias.html">Guías</a> <span aria-hidden="true">/</span>
+            <span aria-current="page">Dependencias y cadena de suministro de software</span>
+        </nav>
+
+        <article class="guide-article">
+            <p class="terminal-eyebrow">root@eldesiempre:/guias# <span>cat dependencias-cadena-suministro.md</span></p>
+            <h1 id="guia-titulo" class="guide-title">Dependencias y cadena de suministro de software</h1>
+            <span id="guia-nivel" class="badge badge-herramienta">Intermedio</span>
+            <div id="guia-contenido" class="guide-content"><h2>Conoce lo que despliegas</h2><p>Una aplicación hereda riesgos de bibliotecas, imágenes base, acciones de CI y servicios externos. Mantén un inventario de componentes y asigna responsables a las actualizaciones.</p><h3>Controles para el ciclo de desarrollo</h3><ul><li>Fija versiones de dependencias y revisa sus avisos de seguridad.</li><li>Activa análisis de dependencias y código en los cambios antes de integrar.</li><li>Limita los permisos de tokens y automatizaciones al mínimo requerido.</li><li>Genera y conserva un inventario de componentes cuando tu plataforma lo permita.</li><li>Usa imágenes base mantenidas y vuelve a construirlas al publicar actualizaciones.</li><li>Revisa los resultados antes de desplegar; un escáner ayuda, pero no sustituye la revisión técnica.</li></ul><p>Como referencias puedes consultar <a href="https://docs.github.com/en/code-security/getting-started/dependabot-quickstart-guide" target="_blank" rel="noopener noreferrer nofollow">Dependabot</a>, <a href="https://trivy.dev/latest/docs/" target="_blank" rel="noopener noreferrer nofollow">Trivy</a> y <a href="https://semgrep.dev/docs/" target="_blank" rel="noopener noreferrer nofollow">Semgrep</a>. Analiza únicamente código y artefactos que estés autorizado a revisar.</p></div>
+        </article>
+
+        <section class="guide-related" aria-labelledby="guide-related-title">
+            <h2 id="guide-related-title">Otras guías de ciberseguridad</h2>
+            <ul>
+            <li><a href="privacidad-digital-practica.html">Privacidad digital: decisiones prácticas</a> <span class="badge badge-curso">Principiante</span></li>
+            <li><a href="respuesta-inicial-incidentes.html">Preparación y respuesta inicial ante incidentes</a> <span class="badge badge-herramienta">Intermedio</span></li>
+            <li><a href="historia-incidentes-lecciones.html">Incidentes conocidos y lecciones defensivas</a> <span class="badge badge-curso">Principiante</span></li>
+            </ul>
+            <p><a href="guias.html">Ver el índice completo de guías →</a></p>
+        </section>
+
+        <div class="page-actions">
+            <a href="guias.html" class="btn-secondary">← Volver a las guías</a>
+            <a href="biblioteca.html" class="btn-secondary">Explorar biblioteca</a>
+        </div>
+    </main>
+    <footer id="site-footer" class="site-footer"></footer>
+    <div id="site-modals"></div>
+    <div id="toast-container" role="status" aria-live="polite"></div>
+    <script type="module" src="js/pages/guia.js"></script>
+</body>
+</html>

@@ -65,7 +65,7 @@ function loadGuides() {
           title: guia.titulo,
           type: 'Guía',
           description: guia.nivel || '',
-          url: `guia.html?id=${encodeURIComponent(guia.slug)}`,
+          url: `${encodeURIComponent(guia.slug)}.html`,
         }));
       })
       .catch(() => []);

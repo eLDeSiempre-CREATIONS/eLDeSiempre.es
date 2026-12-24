@@ -11,9 +11,13 @@ function setGuideMeta(url, title) {
   const ogUrl = document.querySelector('meta[property="og:url"]');
   if (ogUrl) ogUrl.content = url;
   const ogTitle = document.querySelector('meta[property="og:title"]');
-  if (ogTitle) ogTitle.content = title;
+  if (ogTitle) ogTitle.content = `${title} | eLDeSiempre`;
+  const ogType = document.querySelector('meta[property="og:type"]');
+  if (ogType) ogType.content = 'article';
+  const ogLocale = document.querySelector('meta[property="og:locale"]');
+  if (ogLocale) ogLocale.content = 'es_ES';
   const twitterTitle = document.querySelector('meta[name="twitter:title"]');
-  if (twitterTitle) twitterTitle.content = title;
+  if (twitterTitle) twitterTitle.content = `${title} | eLDeSiempre`;
 }
 
 function markNoIndex() {
@@ -40,15 +44,21 @@ function showMessage(container, title, message, action) {
 initPage({
   page: 'guia',
   onReady: async () => {
+    const contenidoElement = $('#guia-contenido');
+    // Las guías publicadas son HTML estático: no hace falta consultar la API.
+    if (contenidoElement?.children.length) return;
+
     const params = new URLSearchParams(window.location.search);
     const guiaId = params.get('id');
     const tituloElement = $('#guia-titulo');
     const nivelElement = $('#guia-nivel');
-    const contenidoElement = $('#guia-contenido');
 
     if (!guiaId) {
       markNoIndex();
-      showMessage(contenidoElement, 'Error 404', 'No se ha especificado ninguna guía.');
+      showMessage(contenidoElement, 'Error 404', 'No se ha especificado ninguna guía.', {
+        href: 'guias.html',
+        label: 'Ver el índice de guías',
+      });
       return;
     }
 
@@ -57,10 +67,10 @@ initPage({
       if (!result.success) throw new Error(result.message || 'Guía no encontrada.');
 
       const titulo = result.data.titulo || 'Guía';
-      const canonicalUrl = `https://eldesiempre.es/guia.html?id=${encodeURIComponent(guiaId)}`;
-      document.title = `${titulo} | eLDeSiempre.es`;
+      const canonicalUrl = `https://eldesiempre.es/${encodeURIComponent(guiaId)}.html`;
+      document.title = `${titulo} | eLDeSiempre`;
       setGuideMeta(canonicalUrl, titulo);
-      tituloElement.textContent = result.data.titulo;
+      tituloElement.textContent = titulo;
       contenidoElement.innerHTML = sanitizeHTML(result.data.contenido);
 
       if (nivelElement) {
@@ -77,7 +87,10 @@ initPage({
           label: 'Ir a iniciar sesión',
         });
       } else {
-        showMessage(contenidoElement, 'Guía no encontrada', 'La guía que buscas no existe o ha sido eliminada.');
+        showMessage(contenidoElement, 'Guía no encontrada', 'La guía que buscas no existe o ha sido eliminada.', {
+          href: 'guias.html',
+          label: 'Ver el índice de guías',
+        });
       }
     }
   },

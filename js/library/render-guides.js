@@ -20,7 +20,7 @@ function guideCard(guia) {
   const level = normalizeLevel(guia.nivel);
   const requiresLogin = Number(guia.requiere_login) === 1;
   return `
-    <a class="card guia-item" href="guia.html?id=${encodeURIComponent(guia.slug)}" data-nivel="${level}">
+    <a class="card guia-item" href="${encodeURIComponent(guia.slug)}.html" data-nivel="${level}">
       <span class="badge ${getLevelBadgeClass(guia.nivel)} guia-level">${escapeHTML(guia.nivel || 'Guía')}</span>
       <h3>${escapeHTML(guia.titulo)}</h3>
       <p>${requiresLogin ? 'Contenido protegido: inicia sesión para acceder.' : 'Contenido público. Empieza cuando quieras.'}</p>
@@ -31,6 +31,9 @@ function guideCard(guia) {
 
 export async function renderGuideList(container) {
   if (!container) return;
+
+  // Las páginas públicas prerenderizan las guías para SEO; no pisar el HTML estático.
+  if (container.querySelector('.guia-item')) return;
 
   container.innerHTML = '<p class="loading-line">[+] Cargando guías desde la API...</p>';
 

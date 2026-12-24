@@ -6,6 +6,7 @@
     <meta name="description" content="Aprende ciberseguridad desde cero con rutas progresivas, guías técnicas y herramientas prácticas. Explora fundamentos, redes, sistemas y programación.">
     <meta name="robots" content="index, follow">
     <meta property="og:site_name" content="eLDeSiempre">
+    <meta property="og:locale" content="es_ES">
     <meta property="og:title" content="Aprende ciberseguridad desde las bases — eLDeSiempre">
     <meta property="og:description" content="Rutas formativas progresivas, documentación técnica y herramientas para aprender con criterio y seguridad.">
     <meta property="og:image" content="https://eldesiempre.es/assets/portada.jpg">
@@ -20,6 +21,8 @@
     <meta name="twitter:image" content="https://eldesiempre.es/assets/portada.jpg">
     <meta name="theme-color" content="#090909">
     <link rel="canonical" href="https://eldesiempre.es/">
+    <link rel="alternate" hreflang="es" href="https://eldesiempre.es/">
+    <link rel="alternate" hreflang="x-default" href="https://eldesiempre.es/">
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -69,6 +72,7 @@
                 <p>Ordena tus primeros pasos con fundamentos claros, continúa por sistemas y redes y elige una especialidad cuando estés preparado.</p>
                 <div class="hero-actions">
                     <a class="btn-primary" href="rutas.html">Crear mi ruta <span aria-hidden="true">→</span></a>
+                    <a class="btn-secondary" href="guias.html">Leer guías</a>
                     <a class="btn-secondary" href="biblioteca.html">Consultar recursos</a>
                 </div>
                 <p class="hero-note">Recursos seleccionados para aprendizaje y trabajo autorizado.</p>
@@ -122,9 +126,9 @@
                     <p class="section-kicker">CONSULTA</p>
                     <h2 id="rutas-title">Guías de referencia</h2>
                 </div>
-                <a class="section-heading-link" href="rutas.html">Ver rutas formativas <span aria-hidden="true">→</span></a>
+                <a class="section-heading-link" href="guias.html">Ver todas las guías <span aria-hidden="true">→</span></a>
             </div>
-            <p class="section-intro section-intro--left">Consulta una guía por tema o elige una ruta para aprender paso a paso.</p>
+            <p class="section-intro section-intro--left">Consulta una guía por tema o <a href="rutas.html">elige una ruta formativa</a> para aprender paso a paso.</p>
             <div class="filter-container" role="group" aria-label="Filtrar guías por nivel">
                 <button class="btn-secondary active-filter" type="button" data-level="todos" aria-pressed="true">Todos</button>
                 <button class="btn-secondary" type="button" data-level="principiante" aria-pressed="false">Principiante</button>
@@ -132,7 +136,72 @@
                 <button class="btn-secondary" type="button" data-level="avanzado" aria-pressed="false">Avanzado</button>
             </div>
             <div class="grid-cards" id="lista-guias" aria-live="polite">
-                <p class="loading-line">[+] Cargando guías...</p>
+                <a class="card guia-item" href="seguridad-digital-primeros-pasos.html" data-nivel="principiante">
+                    <span class="badge badge-curso guia-level">Principiante</span>
+                    <h3>Un mapa práctico de seguridad digital</h3>
+                    <p>Contenido público. Empieza cuando quieras.</p>
+                    <span class="guia-cta">Empezar →</span>
+                </a>
+                <a class="card guia-item" href="cuentas-dispositivos-protegidos.html" data-nivel="principiante">
+                    <span class="badge badge-curso guia-level">Principiante</span>
+                    <h3>Cuentas y dispositivos mejor protegidos</h3>
+                    <p>Contenido público. Empieza cuando quieras.</p>
+                    <span class="guia-cta">Empezar →</span>
+                </a>
+                <a class="card guia-item" href="linux-administracion-segura.html" data-nivel="principiante">
+                    <span class="badge badge-curso guia-level">Principiante</span>
+                    <h3>Administración segura de un sistema Linux</h3>
+                    <p>Contenido público. Empieza cuando quieras.</p>
+                    <span class="guia-cta">Empezar →</span>
+                </a>
+                <a class="card guia-item" href="redes-wifi-observacion-defensiva.html" data-nivel="principiante">
+                    <span class="badge badge-curso guia-level">Principiante</span>
+                    <h3>Redes y Wi-Fi desde una perspectiva defensiva</h3>
+                    <p>Contenido público. Empieza cuando quieras.</p>
+                    <span class="guia-cta">Empezar →</span>
+                </a>
+                <a class="card guia-item" href="desarrollo-aplicaciones-web-seguras.html" data-nivel="intermedio">
+                    <span class="badge badge-herramienta guia-level">Intermedio</span>
+                    <h3>Controles esenciales para aplicaciones web</h3>
+                    <p>Contenido público. Empieza cuando quieras.</p>
+                    <span class="guia-cta">Empezar →</span>
+                </a>
+                <a class="card guia-item" href="dependencias-cadena-suministro.html" data-nivel="intermedio">
+                    <span class="badge badge-herramienta guia-level">Intermedio</span>
+                    <h3>Dependencias y cadena de suministro de software</h3>
+                    <p>Contenido público. Empieza cuando quieras.</p>
+                    <span class="guia-cta">Empezar →</span>
+                </a>
+                <a class="card guia-item" href="privacidad-digital-practica.html" data-nivel="principiante">
+                    <span class="badge badge-curso guia-level">Principiante</span>
+                    <h3>Privacidad digital: decisiones prácticas</h3>
+                    <p>Contenido público. Empieza cuando quieras.</p>
+                    <span class="guia-cta">Empezar →</span>
+                </a>
+                <a class="card guia-item" href="respuesta-inicial-incidentes.html" data-nivel="intermedio">
+                    <span class="badge badge-herramienta guia-level">Intermedio</span>
+                    <h3>Preparación y respuesta inicial ante incidentes</h3>
+                    <p>Contenido público. Empieza cuando quieras.</p>
+                    <span class="guia-cta">Empezar →</span>
+                </a>
+                <a class="card guia-item" href="historia-incidentes-lecciones.html" data-nivel="principiante">
+                    <span class="badge badge-curso guia-level">Principiante</span>
+                    <h3>Incidentes conocidos y lecciones defensivas</h3>
+                    <p>Contenido público. Empieza cuando quieras.</p>
+                    <span class="guia-cta">Empezar →</span>
+                </a>
+                <a class="card guia-item" href="python-automatizacion-defensiva.html" data-nivel="principiante">
+                    <span class="badge badge-curso guia-level">Principiante</span>
+                    <h3>Python para tareas defensivas de aprendizaje</h3>
+                    <p>Contenido público. Empieza cuando quieras.</p>
+                    <span class="guia-cta">Empezar →</span>
+                </a>
+                <a class="card guia-item" href="amenazas-y-controles-defensivos.html" data-nivel="intermedio">
+                    <span class="badge badge-herramienta guia-level">Intermedio</span>
+                    <h3>Amenazas comunes y controles defensivos</h3>
+                    <p>Contenido público. Empieza cuando quieras.</p>
+                    <span class="guia-cta">Empezar →</span>
+                </a>
             </div>
         </section>
 

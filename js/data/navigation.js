@@ -1,6 +1,7 @@
 export const NAV_ITEMS = Object.freeze([
   { id: 'inicio', label: 'Inicio', href: 'index.html', description: 'Portada y rutas de aprendizaje' },
   { id: 'rutas', label: 'Rutas', href: 'rutas.html', description: 'Rutas de aprendizaje secuenciales' },
+  { id: 'guias', label: 'Guías', href: 'guias.html', description: 'Guías técnicas de ciberseguridad' },
   { id: 'biblioteca', label: 'Biblioteca', href: 'biblioteca.html', description: 'Directorio de recursos' },
   { id: 'herramientas', label: 'Herramientas', href: 'herramientas.html', description: 'Laboratorio interactivo' },
   { id: 'contacto', label: 'Contacto', href: 'contacto.html', description: 'Contacto y soporte' },
@@ -11,7 +12,8 @@ export const PAGE_CONFIG = Object.freeze({
   biblioteca: { nav: 'biblioteca', label: 'biblioteca', parent: 'index.html', command: 'ls' },
   herramientas: { nav: 'herramientas', label: 'herramientas', parent: 'index.html', command: 'ls' },
   rutas: { nav: 'rutas', label: 'rutas', parent: 'index.html', command: 'ls ./rutas' },
-  guia: { nav: 'guias', label: 'guia', parent: 'index.html#rutas', command: 'cat guia.md' },
+  guias: { nav: 'guias', label: 'guias', parent: 'index.html', command: 'ls ./guias' },
+  guia: { nav: 'guias', label: 'guia', parent: 'guias.html', command: 'cat guia.md' },
   contacto: { nav: 'contacto', label: 'contacto', parent: 'index.html', command: 'mail -s contacto' },
   login: { nav: null, label: 'login', parent: 'index.html', command: 'su -' },
   reset: { nav: null, label: 'reset', parent: 'index.html', command: 'passwd' },
@@ -100,11 +102,11 @@ function herramientasRoute(params, config) {
 }
 
 function guiaRoute(params, config) {
-  const id = params.get('id');
+  const id = document.body?.dataset?.guiaSlug || params.get('id');
   const segments = [
     ROOT_SEGMENT,
-    segment('guias', 'index.html#rutas'),
-    segment(id || 'guia', id ? `guia.html?id=${encodeURIComponent(id)}` : 'guia.html'),
+    segment('guias', 'guias.html'),
+    segment(id || 'guia', id ? `${encodeURIComponent(id)}.html` : 'guia.html'),
   ];
   return {
     page: 'guia',
@@ -163,6 +165,7 @@ export function buildTerminalRoute(page = pageId(), params = new URLSearchParams
   if (page === 'biblioteca') return bibliotecaRoute(params, config);
   if (page === 'herramientas') return herramientasRoute(params, config);
   if (page === 'rutas') return rutasRoute(params, config);
+  if (page === 'guias') return simpleRoute(page, params, config);
   if (page === 'guia') return guiaRoute(params, config);
   return simpleRoute(page, params, config);
 }

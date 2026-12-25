@@ -49,7 +49,7 @@ export function renderFooter() {
           <li><a href="rutas.html">Rutas de aprendizaje</a></li>
           <li><a href="biblioteca.html">Biblioteca</a></li>
           <li><a href="herramientas.html">Herramientas</a></li>
-          <li><a href="index.html#rutas">Guías</a></li>
+          <li><a href="guias.html">Guías</a></li>
           <li><a href="biblioteca.html?tipo=cve">CVE en tiempo real</a></li>
         </ul>
       </div>

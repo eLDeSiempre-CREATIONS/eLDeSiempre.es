@@ -3392,6 +3392,98 @@ a:not([class]) {
     }
 }
 
+.guide-breadcrumbs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 18px;
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+}
+
+.guide-breadcrumbs a {
+    color: var(--neon-blue);
+    text-decoration: none;
+}
+
+.guide-breadcrumbs a:hover {
+    text-decoration: underline;
+}
+
+.guide-related {
+    margin-top: 28px;
+    padding: 24px 28px;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
+.guide-related h2,
+.guide-index-section h2 {
+    margin: 0 0 14px;
+    color: var(--text-bright);
+    font-size: 1.25rem;
+}
+
+.guide-related ul {
+    list-style: none;
+    margin: 0 0 12px;
+    padding: 0;
+    display: grid;
+    gap: 8px;
+}
+
+.guide-related li {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+}
+
+.guide-related a,
+.guide-index a {
+    color: var(--neon-blue);
+    text-decoration: none;
+}
+
+.guide-related a:hover,
+.guide-index a:hover {
+    text-decoration: underline;
+}
+
+.guide-index-section {
+    margin-top: 28px;
+}
+
+.guide-index {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 12px;
+}
+
+.guide-index-item {
+    display: grid;
+    gap: 6px;
+    padding: 18px 22px;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
+.guide-index-item .badge {
+    justify-self: start;
+}
+
+.guide-index-desc {
+    color: var(--text-muted);
+    font-size: 0.92rem;
+    line-height: 1.6;
+}
+
 @media (prefers-reduced-motion: reduce) {
     *,
     *::before,

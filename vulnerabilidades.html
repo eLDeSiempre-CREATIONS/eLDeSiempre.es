@@ -3,12 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <meta name="description" content="Guía de vulnerabilidades">
+    <meta name="description" content="Guía práctica para identificar, priorizar y mitigar vulnerabilidades en sistemas propios y autorizados.">
     <meta name="robots" content="index, follow">
     <meta property="og:site_name" content="eLDeSiempre">
     <meta property="og:locale" content="es_ES">
     <meta property="og:title" content="Vulnerabilidades | eLDeSiempre">
-    <meta property="og:description" content="Guía de vulnerabilidades">
+    <meta property="og:description" content="Guía práctica para identificar, priorizar y mitigar vulnerabilidades en sistemas propios y autorizados.">
     <meta property="og:image" content="https://eldesiempre.es/assets/portada.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
@@ -17,7 +17,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@eLDeSiempre_TTV">
     <meta name="twitter:title" content="Vulnerabilidades | eLDeSiempre">
-    <meta name="twitter:description" content="Guía de vulnerabilidades">
+    <meta name="twitter:description" content="Guía práctica para identificar, priorizar y mitigar vulnerabilidades en sistemas propios y autorizados.">
     <meta name="twitter:image" content="https://eldesiempre.es/assets/portada.jpg">
     <meta name="theme-color" content="#090909">
     <link rel="canonical" href="https://eldesiempre.es/vulnerabilidades.html">
@@ -54,7 +54,7 @@
           "@type": "TechArticle",
           "@id": "https://eldesiempre.es/vulnerabilidades.html#article",
           "headline": "Vulnerabilidades",
-          "description": "Guía de vulnerabilidades",
+          "description": "Guía práctica para identificar, priorizar y mitigar vulnerabilidades en sistemas propios y autorizados.",
           "inLanguage": "es",
           "isAccessibleForFree": true,
           "datePublished": "2026-12-26",
@@ -92,7 +92,35 @@
             <p class="terminal-eyebrow">root@eldesiempre:/guias# <span>cat vulnerabilidades.md</span></p>
             <h1 id="guia-titulo" class="guide-title">Vulnerabilidades</h1>
             <span id="guia-nivel" class="badge badge-herramienta">Intermedio</span>
-            <div id="guia-contenido" class="guide-content"><p>Contenido pendiente</p></div>
+            <div id="guia-contenido" class="guide-content">
+                <p>Esta guía recopila criterios prácticos para identificar, priorizar y mitigar vulnerabilidades en sistemas propios o en entornos con autorización explícita. El objetivo es reducir la superficie de exposición y verificar los controles antes de que un fallo sea explotado.</p>
+
+                <h2>Principios de gestión de vulnerabilidades</h2>
+                <ul>
+                    <li>Mantén un inventario actualizado de activos, versiones y servicios expuestos.</li>
+                    <li>Consulta fuentes oficiales: <a href="https://nvd.nist.gov/" rel="noopener noreferrer" target="_blank">NVD</a>, avisos del fabricante y el catálogo <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" rel="noopener noreferrer" target="_blank">CISA KEV</a>.</li>
+                    <li>Clasifica por impacto y explotabilidad real, no solo por la puntuación CVSS.</li>
+                    <li>Parchea primero los sistemas expuestos a Internet y los de autenticación.</li>
+                    <li>Documenta la decisión de aceptar, mitigar o transferir cada riesgo.</li>
+                </ul>
+
+                <h2>Comprobaciones antes de actuar</h2>
+                <ul>
+                    <li>Verifica la versión afectada en el sistema objetivo.</li>
+                    <li>Prueba el parche o la mitigación en un entorno de staging.</li>
+                    <li>Ten un plan de rollback y una copia de seguridad reciente.</li>
+                    <li>Registra fecha, alcance y resultado de la revisión sin incluir datos personales.</li>
+                </ul>
+
+                <h2>Criterios de verificación</h2>
+                <ul>
+                    <li>Contrasta cada hallazgo con la fuente original antes de tomar decisiones.</li>
+                    <li>Aplica los cambios únicamente en sistemas propios o con autorización explícita.</li>
+                    <li>No publiques detalles explotables de sistemas de terceros.</li>
+                </ul>
+
+                <p><em>Documento de referencia para aprendizaje y trabajo autorizado. Revisado por un operador humano antes de su publicación.</em></p>
+            </div>
         </article>
         <section class="guide-related" aria-labelledby="guide-related-title">
             <h2 id="guide-related-title">Otras guías de ciberseguridad</h2>

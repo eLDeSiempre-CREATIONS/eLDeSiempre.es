@@ -3,21 +3,21 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <meta name="description" content="Herramientas gratuitas de ciberseguridad para redes, OSINT autorizado, criptografía y análisis técnico. Ejecuta utilidades directamente en tu navegador.">
+    <meta name="description" content="Criterios para revisar una herramienta antes de instalarla: mantenimiento, permisos, dependencias y alcance.">
     <meta name="robots" content="index, follow">
     <meta property="og:site_name" content="eLDeSiempre">
     <meta property="og:locale" content="es_ES">
-    <meta property="og:title" content="Laboratorio de Herramientas">
-    <meta property="og:description" content="Utilidades interactivas de ciberseguridad que se ejecutan en tu navegador.">
+    <meta property="og:title" content="Herramientas defensivas de código abierto: cómo evaluarlas antes de usarlas | eLDeSiempre">
+    <meta property="og:description" content="Criterios para revisar una herramienta antes de instalarla: mantenimiento, permisos, dependencias y alcance.">
     <meta property="og:image" content="https://eldesiempre.es/assets/portada.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:url" content="https://eldesiempre.es/herramientas.html">
-    <meta property="og:type" content="website">
+    <meta property="og:type" content="article">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@eLDeSiempre_TTV">
-    <meta name="twitter:title" content="Laboratorio de Herramientas">
-    <meta name="twitter:description" content="Utilidades interactivas de ciberseguridad que se ejecutan en tu navegador.">
+    <meta name="twitter:title" content="Herramientas defensivas de código abierto: cómo evaluarlas antes de usarlas | eLDeSiempre">
+    <meta name="twitter:description" content="Criterios para revisar una herramienta antes de instalarla: mantenimiento, permisos, dependencias y alcance.">
     <meta name="twitter:image" content="https://eldesiempre.es/assets/portada.jpg">
     <meta name="theme-color" content="#090909">
     <link rel="canonical" href="https://eldesiempre.es/herramientas.html">
@@ -26,40 +26,117 @@
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "CollectionPage",
-      "name": "Herramientas de ciberseguridad",
-      "url": "https://eldesiempre.es/herramientas.html",
-      "inLanguage": "es",
-      "mainEntity": {
-        "@type": "ItemList",
-        "name": "Utilidades técnicas interactivas"
-      }
+      "@graph": [
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Inicio",
+              "item": "https://eldesiempre.es/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Guías",
+              "item": "https://eldesiempre.es/guias.html"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Herramientas defensivas de código abierto: cómo evaluarlas antes de usarlas",
+              "item": "https://eldesiempre.es/herramientas.html"
+            }
+          ]
+        },
+        {
+          "@type": "TechArticle",
+          "@id": "https://eldesiempre.es/herramientas.html#article",
+          "headline": "Herramientas defensivas de código abierto: cómo evaluarlas antes de usarlas",
+          "description": "Criterios para revisar una herramienta antes de instalarla: mantenimiento, permisos, dependencias y alcance.",
+          "inLanguage": "es",
+          "isAccessibleForFree": true,
+          "datePublished": "2026-12-26",
+          "dateModified": "2026-12-26",
+          "url": "https://eldesiempre.es/herramientas.html",
+          "mainEntityOfPage": "https://eldesiempre.es/herramientas.html",
+          "articleSection": "Principiante",
+          "publisher": {
+            "@id": "https://eldesiempre.es/#organization"
+          },
+          "isPartOf": {
+            "@id": "https://eldesiempre.es/#website"
+          }
+        }
+      ]
     }
     </script>
-    <title>Herramientas de ciberseguridad — Eldesiempre</title>
+    <title>Herramientas defensivas de código abierto: cómo evaluarlas antes de usarlas | eLDeSiempre</title>
     <link rel="icon" type="image/png" href="assets/logo.png">
     <link rel="stylesheet" href="styles.css">
     <link rel="manifest" href="manifest.webmanifest">
-    <script src="https://cdn.jsdelivr.net/npm/exif-js" defer></script>
 </head>
-<body data-page="herramientas">
+<body data-page="guia" data-guia-slug="herramientas">
     <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
 
     <header id="site-header" class="site-header"></header>
     <div id="site-terminal" class="site-terminal"></div>
     <main id="main-content" class="container page-main">
+        <nav class="guide-breadcrumbs" aria-label="Migas de pan">
+            <a href="index.html">Inicio</a> <span aria-hidden="true">/</span>
+            <a href="guias.html">Guías</a> <span aria-hidden="true">/</span>
+            <span aria-current="page">Herramientas defensivas de código abierto: cómo evaluarlas antes de usarlas</span>
+        </nav>
+        <article class="guide-article">
+            <p class="terminal-eyebrow">root@eldesiempre:/guias# <span>cat herramientas.md</span></p>
+            <h1 id="guia-titulo" class="guide-title">Herramientas defensivas de código abierto: cómo evaluarlas antes de usarlas</h1>
+            <span id="guia-nivel" class="badge badge-curso">Principiante</span>
+            <div id="guia-contenido" class="guide-content"><h2>Introducción</h2>
+<p>El uso de herramientas defensivas de código abierto puede ser una estrategia efectiva para mejorar la ciberseguridad. Sin embargo, es crucial evaluar estas herramientas antes de su implementación para evitar riesgos innecesarios. Esta guía proporciona criterios clave para revisar una herramienta antes de instalarla, centrándose en aspectos como el mantenimiento, permisos, dependencias y alcance.</p>
 
-        <section class="directory-page-heading" aria-labelledby="tools-page-title">
-            <p class="section-kicker">LABORATORIO <span>/</span> CIBERSEGURIDAD</p>
-            <h1 id="tools-page-title">Herramientas de ciberseguridad</h1>
-            <p>Utilidades técnicas para aprender y trabajar en sistemas propios o con autorización. Explora por especialidad y revisa el alcance de cada herramienta.</p>
+<h2>Reconoce patrones para reducir riesgos</h2>
+
+<h3>Relaciona el riesgo con una defensa</h3>
+<p>Antes de utilizar una herramienta de código abierto, es fundamental identificar los riesgos asociados y cómo la herramienta puede ayudar a mitigarlos. Aquí hay algunos puntos a considerar:</p>
+<ul>
+    <li><strong>Mantenimiento:</strong> Verifica la frecuencia de actualizaciones y la actividad del repositorio. Herramientas bien mantenidas son más seguras.</li>
+    <li><strong>Permisos:</strong> Revisa los permisos que la herramienta solicita. Asegúrate de que no requiera acceso innecesario a datos o sistemas.</li>
+    <li><strong>Dependencias:</strong> Evalúa las bibliotecas y dependencias que utiliza la herramienta. Las dependencias desactualizadas pueden ser un vector de ataque.</li>
+    <li><strong>Alcance:</strong> Define claramente el alcance de la herramienta y asegúrate de que se ajuste a tus necesidades específicas sin exceder su funcionalidad.</li>
+</ul>
+
+<h3>Convierte hallazgos en mejoras</h3>
+<p>Una vez que hayas evaluado la herramienta, es importante convertir cualquier hallazgo en mejoras prácticas. Considera lo siguiente:</p>
+<ul>
+    <li><strong>Documentación:</strong> Asegúrate de que la herramienta tenga documentación clara y accesible para facilitar su uso y mantenimiento.</li>
+    <li><strong>Pruebas:</strong> Realiza pruebas en un entorno controlado antes de implementarla en producción. Esto ayuda a identificar problemas sin comprometer sistemas críticos.</li>
+    <li><strong>Feedback:</strong> Recoge opiniones de otros usuarios sobre la herramienta. Las experiencias de la comunidad pueden ofrecer información valiosa sobre su efectividad y seguridad.</li>
+</ul>
+
+<h2>Criterios de verificación y límites éticos</h2>
+<p>Al evaluar herramientas de código abierto, es esencial seguir criterios de verificación rigurosos y mantener límites éticos claros:</p>
+<ul>
+    <li><strong>Uso autorizado:</strong> Solo utiliza herramientas en sistemas que posees o para los cuales tienes autorización explícita.</li>
+    <li><strong>Evaluación continua:</strong> Realiza revisiones periódicas de las herramientas en uso para asegurarte de que sigan cumpliendo con los estándares de seguridad.</li>
+    <li><strong>Contribución a la comunidad:</strong> Si identificas vulnerabilidades o problemas, considera contribuir a la comunidad reportando estos hallazgos para mejorar la herramienta.</li>
+</ul></div>
+        </article>
+        <section class="guide-related" aria-labelledby="guide-related-title">
+            <h2 id="guide-related-title">Otras guías de ciberseguridad</h2>
+            <ul>
+            <li><a href="guias.html">Ver el índice completo de guías</a></li>
+            </ul>
+            <p><a href="guias.html">Ver el índice completo de guías →</a></p>
         </section>
-        <div id="contenedor-herramientas" aria-live="polite"></div>
-
+        <div class="page-actions">
+            <a href="guias.html" class="btn-secondary">← Volver a las guías</a>
+            <a href="biblioteca.html" class="btn-secondary">Explorar biblioteca</a>
+        </div>
     </main>
     <footer id="site-footer" class="site-footer"></footer>
     <div id="site-modals"></div>
     <div id="toast-container" role="status" aria-live="polite"></div>
-    <script type="module" src="js/pages/herramientas.js"></script>
+    <script type="module" src="js/pages/guia.js"></script>
 </body>
 </html>

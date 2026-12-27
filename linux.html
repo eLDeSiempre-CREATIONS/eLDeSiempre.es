@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="description" content="Rutina de mantenimiento para un servidor Linux: inventario, actualizaciones, permisos y verificación posterior.">
+    <meta name="robots" content="index, follow">
+    <meta property="og:site_name" content="eLDeSiempre">
+    <meta property="og:locale" content="es_ES">
+    <meta property="og:title" content="Mantenimiento defensivo de Linux: inventario, parches y permisos | eLDeSiempre">
+    <meta property="og:description" content="Rutina de mantenimiento para un servidor Linux: inventario, actualizaciones, permisos y verificación posterior.">
+    <meta property="og:image" content="https://eldesiempre.es/assets/portada.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:url" content="https://eldesiempre.es/linux.html">
+    <meta property="og:type" content="article">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@eLDeSiempre_TTV">
+    <meta name="twitter:title" content="Mantenimiento defensivo de Linux: inventario, parches y permisos | eLDeSiempre">
+    <meta name="twitter:description" content="Rutina de mantenimiento para un servidor Linux: inventario, actualizaciones, permisos y verificación posterior.">
+    <meta name="twitter:image" content="https://eldesiempre.es/assets/portada.jpg">
+    <meta name="theme-color" content="#090909">
+    <link rel="canonical" href="https://eldesiempre.es/linux.html">
+    <link rel="alternate" hreflang="es" href="https://eldesiempre.es/linux.html">
+    <link rel="alternate" hreflang="x-default" href="https://eldesiempre.es/linux.html">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Inicio",
+              "item": "https://eldesiempre.es/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Guías",
+              "item": "https://eldesiempre.es/guias.html"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Mantenimiento defensivo de Linux: inventario, parches y permisos",
+              "item": "https://eldesiempre.es/linux.html"
+            }
+          ]
+        },
+        {
+          "@type": "TechArticle",
+          "@id": "https://eldesiempre.es/linux.html#article",
+          "headline": "Mantenimiento defensivo de Linux: inventario, parches y permisos",
+          "description": "Rutina de mantenimiento para un servidor Linux: inventario, actualizaciones, permisos y verificación posterior.",
+          "inLanguage": "es",
+          "isAccessibleForFree": true,
+          "datePublished": "2026-12-27",
+          "dateModified": "2026-12-27",
+          "url": "https://eldesiempre.es/linux.html",
+          "mainEntityOfPage": "https://eldesiempre.es/linux.html",
+          "articleSection": "Intermedio",
+          "publisher": {
+            "@id": "https://eldesiempre.es/#organization"
+          },
+          "isPartOf": {
+            "@id": "https://eldesiempre.es/#website"
+          }
+        }
+      ]
+    }
+    </script>
+    <title>Mantenimiento defensivo de Linux: inventario, parches y permisos | eLDeSiempre</title>
+    <link rel="icon" type="image/png" href="assets/logo.png">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="manifest" href="manifest.webmanifest">
+</head>
+<body data-page="guia" data-guia-slug="linux">
+    <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+
+    <header id="site-header" class="site-header"></header>
+    <div id="site-terminal" class="site-terminal"></div>
+    <main id="main-content" class="container page-main">
+        <nav class="guide-breadcrumbs" aria-label="Migas de pan">
+            <a href="index.html">Inicio</a> <span aria-hidden="true">/</span>
+            <a href="guias.html">Guías</a> <span aria-hidden="true">/</span>
+            <span aria-current="page">Mantenimiento defensivo de Linux: inventario, parches y permisos</span>
+        </nav>
+        <article class="guide-article">
+            <p class="terminal-eyebrow">root@eldesiempre:/guias# <span>cat linux.md</span></p>
+            <h1 id="guia-titulo" class="guide-title">Mantenimiento defensivo de Linux: inventario, parches y permisos</h1>
+            <span id="guia-nivel" class="badge badge-herramienta">Intermedio</span>
+            <div id="guia-contenido" class="guide-content"><h2>Mantenimiento defensivo de Linux: inventario, parches y permisos</h2>
+
+<p>El mantenimiento regular de un servidor Linux es esencial para garantizar su seguridad y funcionalidad. Esta guía proporciona un enfoque sistemático que incluye la realización de un inventario, la aplicación de parches, la gestión de permisos y la verificación posterior. Siguiendo estos pasos, se pueden reducir significativamente los riesgos de ciberataques.</p>
+
+<h2>Reconoce patrones para reducir riesgos</h2>
+
+<h3>Relaciona el riesgo con una defensa</h3>
+<p>Identificar los riesgos asociados a la infraestructura de tu servidor es el primer paso para implementar defensas efectivas. A continuación, se presentan algunas acciones clave:</p>
+<ul>
+    <li><strong>Inventario de software:</strong> Realiza un inventario completo de todas las aplicaciones y servicios en ejecución. Esto incluye sistemas operativos, aplicaciones de terceros y bibliotecas.</li>
+    <li><strong>Evaluación de vulnerabilidades:</strong> Utiliza herramientas de escaneo para identificar vulnerabilidades conocidas en el software instalado. Mantente informado sobre las últimas amenazas, como el ataque a <a href="https://www.bleepingcomputer.com/news/security/orlando-health-confirms-ai-powered-artex-cyberattack/">Orlando Health</a> y el exploit de <a href="https://www.bleepingcomputer.com/news/security/coinbase-confirms-christmas-day-exploit-after-80-million-in-crypto-withdrawals/">Coinbase</a>.</li>
+    <li><strong>Actualizaciones regulares:</strong> Establece un calendario para aplicar parches y actualizaciones de seguridad. Asegúrate de que todas las actualizaciones críticas se apliquen de inmediato.</li>
+</ul>
+
+<h3>Convierte hallazgos en mejoras</h3>
+<p>Una vez que hayas identificado los riesgos y vulnerabilidades, es crucial convertir esos hallazgos en mejoras prácticas:</p>
+<ul>
+    <li><strong>Implementación de parches:</strong> Aplica parches de seguridad de manera oportuna. Por ejemplo, el reciente parche de <a href="https://thehackernews.com/2026/12/adminer-fixes-critical-pre-auth-rce.html">Adminer</a> para una vulnerabilidad crítica es un recordatorio de la importancia de mantener el software actualizado.</li>
+    <li><strong>Revisión de permisos:</strong> Revisa y ajusta los permisos de archivos y directorios. Asegúrate de que solo los usuarios autorizados tengan acceso a información sensible.</li>
+    <li><strong>Monitoreo continuo:</strong> Implementa soluciones de monitoreo para detectar actividades sospechosas. Esto incluye la revisión de logs y el uso de herramientas de detección de intrusiones.</li>
+</ul>
+
+<h2>Criterios de verificación y límites éticos</h2>
+<p>Antes de realizar cualquier actividad de mantenimiento, es fundamental establecer criterios de verificación y respetar límites éticos:</p>
+<ul>
+    <li><strong>Verificación:</strong> Asegúrate de que todas las actualizaciones y cambios se documenten y verifiquen. Realiza pruebas de funcionalidad después de aplicar parches.</li>
+    <li><strong>Límites éticos:</strong> Realiza mantenimiento solo en sistemas propios o en aquellos para los que tengas autorización explícita. El acceso no autorizado a sistemas ajenos es ilegal y poco ético.</li>
+</ul>
+
+<p>Siguiendo estos pasos, podrás mantener tu servidor Linux seguro y funcional, minimizando los riesgos asociados a ciberataques.</p></div>
+        </article>
+        <section class="guide-related" aria-labelledby="guide-related-title">
+            <h2 id="guide-related-title">Otras guías de ciberseguridad</h2>
+            <ul>
+            <li><a href="guias.html">Ver el índice completo de guías</a></li>
+            </ul>
+            <p><a href="guias.html">Ver el índice completo de guías →</a></p>
+        </section>
+        <div class="page-actions">
+            <a href="guias.html" class="btn-secondary">← Volver a las guías</a>
+            <a href="biblioteca.html" class="btn-secondary">Explorar biblioteca</a>
+        </div>
+    </main>
+    <footer id="site-footer" class="site-footer"></footer>
+    <div id="site-modals"></div>
+    <div id="toast-container" role="status" aria-live="polite"></div>
+    <script type="module" src="js/pages/guia.js"></script>
+</body>
+</html>

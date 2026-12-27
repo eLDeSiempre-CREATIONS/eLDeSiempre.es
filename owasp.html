@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="description" content="Controles concretos de OWASP para validación, sesiones, cabeceras y consultas, con criterios de verificación.">
+    <meta name="robots" content="index, follow">
+    <meta property="og:site_name" content="eLDeSiempre">
+    <meta property="og:locale" content="es_ES">
+    <meta property="og:title" content="Controles OWASP que puedes aplicar hoy en una aplicación web | eLDeSiempre">
+    <meta property="og:description" content="Controles concretos de OWASP para validación, sesiones, cabeceras y consultas, con criterios de verificación.">
+    <meta property="og:image" content="https://eldesiempre.es/assets/portada.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:url" content="https://eldesiempre.es/owasp.html">
+    <meta property="og:type" content="article">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@eLDeSiempre_TTV">
+    <meta name="twitter:title" content="Controles OWASP que puedes aplicar hoy en una aplicación web | eLDeSiempre">
+    <meta name="twitter:description" content="Controles concretos de OWASP para validación, sesiones, cabeceras y consultas, con criterios de verificación.">
+    <meta name="twitter:image" content="https://eldesiempre.es/assets/portada.jpg">
+    <meta name="theme-color" content="#090909">
+    <link rel="canonical" href="https://eldesiempre.es/owasp.html">
+    <link rel="alternate" hreflang="es" href="https://eldesiempre.es/owasp.html">
+    <link rel="alternate" hreflang="x-default" href="https://eldesiempre.es/owasp.html">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Inicio",
+              "item": "https://eldesiempre.es/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Guías",
+              "item": "https://eldesiempre.es/guias.html"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Controles OWASP que puedes aplicar hoy en una aplicación web",
+              "item": "https://eldesiempre.es/owasp.html"
+            }
+          ]
+        },
+        {
+          "@type": "TechArticle",
+          "@id": "https://eldesiempre.es/owasp.html#article",
+          "headline": "Controles OWASP que puedes aplicar hoy en una aplicación web",
+          "description": "Controles concretos de OWASP para validación, sesiones, cabeceras y consultas, con criterios de verificación.",
+          "inLanguage": "es",
+          "isAccessibleForFree": true,
+          "datePublished": "2026-12-26",
+          "dateModified": "2026-12-26",
+          "url": "https://eldesiempre.es/owasp.html",
+          "mainEntityOfPage": "https://eldesiempre.es/owasp.html",
+          "articleSection": "Intermedio",
+          "publisher": {
+            "@id": "https://eldesiempre.es/#organization"
+          },
+          "isPartOf": {
+            "@id": "https://eldesiempre.es/#website"
+          }
+        }
+      ]
+    }
+    </script>
+    <title>Controles OWASP que puedes aplicar hoy en una aplicación web | eLDeSiempre</title>
+    <link rel="icon" type="image/png" href="assets/logo.png">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="manifest" href="manifest.webmanifest">
+</head>
+<body data-page="guia" data-guia-slug="owasp">
+    <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+
+    <header id="site-header" class="site-header"></header>
+    <div id="site-terminal" class="site-terminal"></div>
+    <main id="main-content" class="container page-main">
+        <nav class="guide-breadcrumbs" aria-label="Migas de pan">
+            <a href="index.html">Inicio</a> <span aria-hidden="true">/</span>
+            <a href="guias.html">Guías</a> <span aria-hidden="true">/</span>
+            <span aria-current="page">Controles OWASP que puedes aplicar hoy en una aplicación web</span>
+        </nav>
+        <article class="guide-article">
+            <p class="terminal-eyebrow">root@eldesiempre:/guias# <span>cat owasp.md</span></p>
+            <h1 id="guia-titulo" class="guide-title">Controles OWASP que puedes aplicar hoy en una aplicación web</h1>
+            <span id="guia-nivel" class="badge badge-herramienta">Intermedio</span>
+            <div id="guia-contenido" class="guide-content"><h2>Controles OWASP que puedes aplicar hoy en una aplicación web</h2>
+
+<p>La seguridad en aplicaciones web es un aspecto crítico que no debe ser descuidado. Implementar controles de seguridad recomendados por OWASP puede ayudar a mitigar riesgos y proteger la información sensible de los usuarios. A continuación, se presentan algunos controles concretos que puedes aplicar en tu aplicación web, organizados en secciones clave.</p>
+
+<h2>Reconoce patrones para reducir riesgos</h2>
+
+<h3>Relaciona el riesgo con una defensa</h3>
+<p>Identificar los riesgos asociados a tu aplicación es el primer paso para aplicar defensas efectivas. Aquí hay algunos controles OWASP que puedes implementar:</p>
+<ul>
+    <li><strong>Validación de entrada:</strong> Asegúrate de que todos los datos de entrada sean validados y sanitizados para prevenir inyecciones SQL y otros ataques.</li>
+    <li><strong>Gestión de sesiones:</strong> Implementa controles de sesión seguros, como la expiración de sesiones inactivas y el uso de tokens de sesión únicos.</li>
+    <li><strong>Cabeceras de seguridad:</strong> Configura cabeceras HTTP como Content Security Policy (CSP), X-Content-Type-Options y X-Frame-Options para proteger contra ataques de inyección y clickjacking.</li>
+    <li><strong>Control de acceso:</strong> Asegúrate de que los usuarios solo puedan acceder a los recursos que les están permitidos, implementando controles de acceso robustos.</li>
+</ul>
+
+<h3>Convierte hallazgos en mejoras</h3>
+<p>Realizar auditorías y pruebas de seguridad regularmente te permitirá identificar vulnerabilidades. A continuación, se presentan algunos pasos para convertir hallazgos en mejoras:</p>
+<ul>
+    <li><strong>Pruebas de penetración:</strong> Realiza pruebas de penetración periódicas para identificar y corregir vulnerabilidades antes de que sean explotadas.</li>
+    <li><strong>Monitoreo de logs:</strong> Implementa un sistema de monitoreo de logs para detectar actividades sospechosas y responder rápidamente a incidentes.</li>
+    <li><strong>Actualizaciones regulares:</strong> Mantén tu software y dependencias actualizados para protegerte contra vulnerabilidades conocidas.</li>
+    <li><strong>Capacitación del personal:</strong> Asegúrate de que tu equipo esté capacitado en prácticas de seguridad y en la importancia de la protección de datos.</li>
+</ul>
+
+<h2>Criterios de verificación y límites éticos</h2>
+<p>Antes de implementar cualquier control, es fundamental establecer criterios de verificación claros:</p>
+<ul>
+    <li>Realiza pruebas de seguridad en sistemas propios o en aquellos para los cuales tienes autorización explícita.</li>
+    <li>Documenta todos los hallazgos y acciones tomadas para mejorar la seguridad de la aplicación.</li>
+    <li>Revisa y actualiza regularmente las políticas de seguridad para adaptarte a nuevas amenazas.</li>
+</ul>
+<p>Recuerda que la ciberseguridad es un proceso continuo y que la implementación de controles OWASP es solo el primer paso hacia una aplicación web más segura.</p></div>
+        </article>
+        <section class="guide-related" aria-labelledby="guide-related-title">
+            <h2 id="guide-related-title">Otras guías de ciberseguridad</h2>
+            <ul>
+            <li><a href="guias.html">Ver el índice completo de guías</a></li>
+            </ul>
+            <p><a href="guias.html">Ver el índice completo de guías →</a></p>
+        </section>
+        <div class="page-actions">
+            <a href="guias.html" class="btn-secondary">← Volver a las guías</a>
+            <a href="biblioteca.html" class="btn-secondary">Explorar biblioteca</a>
+        </div>
+    </main>
+    <footer id="site-footer" class="site-footer"></footer>
+    <div id="site-modals"></div>
+    <div id="toast-container" role="status" aria-live="polite"></div>
+    <script type="module" src="js/pages/guia.js"></script>
+</body>
+</html>

@@ -5,6 +5,8 @@ import { $, escapeHTML } from '../core/dom.js';
 import { loadCategoryTree } from '../data/categories.js';
 import { estructuraHerramientas } from '../data/tools-registry.js';
 import { NAV_ITEMS } from '../data/navigation.js';
+import { FREE_LEARNING_ITEMS, FREE_LEARNING_GROUPS } from '../data/free-learning.js';
+import { freeLearningKindLabel } from '../library/render-free-learning.js';
 
 let guidePromise = null;
 let categoryIndexPromise = null;
@@ -24,6 +26,25 @@ function buildStaticIndex() {
         description: tool.desc,
         url: `herramientas.html?cat=${encodeURIComponent(cat)}&tool=${encodeURIComponent(tool.id)}`,
       });
+    });
+  });
+
+  FREE_LEARNING_GROUPS.forEach((g) => {
+    index.push({
+      title: g.titulo,
+      type: 'Directorio · Gratis',
+      description: g.desc,
+      url: 'herramientas.html?cat=' + encodeURIComponent(g.slug),
+    });
+  });
+
+  FREE_LEARNING_ITEMS.forEach((item) => {
+    index.push({
+      title: item.titulo,
+      type: `${item.costLabel} · ${freeLearningKindLabel(item.kind)}`,
+      description: `${item.org}: ${item.desc}`,
+      url: item.url,
+      external: true,
     });
   });
 
@@ -82,13 +103,17 @@ function renderResults(results, query) {
     return;
   }
 
-  container.innerHTML = results.slice(0, 20).map((item) => `
-    <a class="search-result" href="${escapeHTML(item.url)}" data-close-modal="modal-global-search">
-      <span class="search-result-title">${escapeHTML(item.title)}</span>
-      <span class="search-result-type">${escapeHTML(item.type)}</span>
-      <span class="search-result-desc">${escapeHTML(item.description || '')}</span>
-    </a>
-  `).join('');
+  container.innerHTML = results.slice(0, 24).map((item) => {
+    const external = item.external || /^https:\/\//i.test(item.url);
+    const attrs = external ? ' target="_blank" rel="noopener noreferrer"' : '';
+    return `
+      <a class="search-result" href="${escapeHTML(item.url)}" data-close-modal="modal-global-search"${attrs}>
+        <span class="search-result-title">${escapeHTML(item.title)}</span>
+        <span class="search-result-type">${escapeHTML(item.type)}</span>
+        <span class="search-result-desc">${escapeHTML(item.description || '')}</span>
+      </a>
+    `;
+  }).join('');
 }
 
 export function initGlobalSearch() {

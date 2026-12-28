@@ -3,6 +3,8 @@ import { buildTerminalRoute } from '../data/navigation.js';
 import { escapeHTML, safeUrl } from '../core/dom.js';
 import { bindTextFilter } from './filter.js';
 import { toolCardsHTML } from './tool-cards.js';
+import { FREE_LEARNING_GROUPS, getFreeLearningByGroup } from '../data/free-learning.js';
+import { mountFreeLearningExplorer, mountFreeLearningGroupPage } from './render-free-learning.js';
 
 function terminalWindow(prompt, body) {
   return `
@@ -46,16 +48,35 @@ export function renderToolsHome(contenedor) {
     </a>
   `).join('');
 
+  const freeFolders = FREE_LEARNING_GROUPS.map((g) => `
+    <a href="herramientas.html?cat=${encodeURIComponent(g.slug)}" class="folder">
+      <div class="folder-icon">${escapeHTML(g.icon)}</div>
+      <h3>${escapeHTML(g.titulo)}</h3>
+      <p>${escapeHTML(g.desc)}</p>
+      <span class="folder-badge">${getFreeLearningByGroup(g.slug).length} recursos gratuitos</span>
+    </a>
+  `).join('');
+
   contenedor.innerHTML = terminalWindow('ls ./laboratorio', `
     <p class="section-kicker">DIRECTORIO <span>/</span> HERRAMIENTAS</p>
     <h2 class="terminal-title">Herramientas técnicas</h2>
     <p class="terminal-intro">Utilidades para explorar conceptos y realizar tareas técnicas desde el navegador. Revisa cada herramienta y úsala únicamente en sistemas y entornos autorizados.</p>
-    <div class="folder-grid">${categories}</div>
-  `);
+    <div class="folder-grid">${categories}${freeFolders}</div>
+  `) + '<section class="fl-home-block" id="catalogo-gratuito-oficial" aria-label="Catálogo de recursos gratuitos oficiales"></section>';
+
+  mountFreeLearningExplorer(contenedor.querySelector('#catalogo-gratuito-oficial'), { mode: 'full' });
 }
 
 export function renderToolsCategory(contenedor, categoriaActual) {
   if (!contenedor) return;
+
+  const freeGroup = FREE_LEARNING_GROUPS.find((g) => g.slug === categoriaActual);
+  if (freeGroup) {
+    mountFreeLearningGroupPage(contenedor, freeGroup);
+    return;
+  }
+  delete contenedor.dataset.flMounted;
+  delete contenedor.dataset.flGroupSlug;
 
   const dataCat = estructuraHerramientas[categoriaActual];
   if (!dataCat) {

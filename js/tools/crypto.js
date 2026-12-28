@@ -63,12 +63,17 @@ export const generarPassword = () => {
 
   result.textContent = password;
   result.style.color = 'var(--neon-green)';
-  logHerramienta('Generador de Contraseñas', 'Generar', String(length), '***');
+  const options = [
+    mayus ? 'mayusculas' : '',
+    minus ? 'minusculas' : '',
+    nums ? 'numeros' : '',
+    syms ? 'simbolos' : '',
+  ].filter(Boolean).join('+');
+  logHerramienta('Generador de Contraseñas', 'Generar', `Longitud: ${length} · ${options || 'sin opciones'}`, '***');
 };
 
 export const limpiarPassword = () => {
   $('#resultado-password').textContent = '';
-  logHerramienta('Generador de Contraseñas', 'Limpiar');
 };
 
 export const analizarHash = () => {
@@ -90,7 +95,6 @@ export const analizarHash = () => {
 export const limpiarHash = () => {
   $('#input-hash').value = '';
   $('#resultado-hash').textContent = '';
-  logHerramienta('Analizador de Hash', 'Limpiar');
 };
 
 export const procesarBase64 = (accion) => {
@@ -141,7 +145,10 @@ export const analizarJWT = () => {
   } catch {
     result.textContent = 'Error al decodificar el token.';
     result.style.color = 'var(--danger)';
+    logHerramienta('Analizador JWT', 'Analizar', token.substring(0, 40) + '...', 'Error al decodificar');
+    return;
   }
+  logHerramienta('Analizador JWT', 'Analizar', token.substring(0, 40) + '...', 'JWT decodificado (header + payload)');
 };
 
 export const generarUUID = () => {
@@ -149,6 +156,7 @@ export const generarUUID = () => {
   const result = $('#uuid-result');
   result.textContent = uuid;
   result.style.color = 'var(--neon-green)';
+  logHerramienta('Generador de UUID', 'Generar', '', uuid);
 };
 
 export const auditarPassword = () => {
@@ -184,4 +192,5 @@ export const auditarPassword = () => {
   strong.style.color = color;
   strong.textContent = `${text} (${score}/5)`;
   result.append(span, strong);
+  logHerramienta('Auditor de Contraseñas', 'Analizar', pass.length > 10 ? pass.substring(0, 10) + '...' : pass, `${text} (${score}/5)`);
 };

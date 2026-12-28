@@ -3,7 +3,6 @@ import { http } from './http.js';
 
 export function logHerramienta(herramienta, accion, input = "", output = "") {
   if (accion === 'Limpiar') return;
-  
   http.post(CONFIG.ENDPOINTS.logHerramienta, {
     herramienta,
     accion,

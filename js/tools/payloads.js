@@ -1,5 +1,6 @@
 import { mostrarToast } from '../core/toast.js';
 import { $, escapeHTML } from '../core/dom.js';
+import { logHerramienta } from '../core/logger.js';
 
 export const generarPayload = () => {
   const tipo = $('#payload-tipo')?.value || 'xss';
@@ -14,6 +15,7 @@ export const generarPayload = () => {
 
   result.textContent = payloads[tipo] || '';
   result.style.color = 'var(--neon-green)';
+  logHerramienta('Payloads', 'Generar', tipo, 'Payload generado (solo muestra, no se ejecuta)');
 };
 
 export const abrirCanarytoken = () => {
@@ -41,6 +43,7 @@ export const buscarCVE = async () => {
         return `<div><strong class="cve-id">${escapeHTML(cve.id || 'CVE')}</strong><br>${escapeHTML(description.slice(0, 120))}...</div>`;
       }).join('<hr>');
       result.style.color = 'var(--text-main)';
+      logHerramienta('Payloads', 'Buscar', query, 'Resultados CVE obtenidos');
     } else {
       result.textContent = 'No encontrado.';
       result.style.color = 'var(--neon-gold)';

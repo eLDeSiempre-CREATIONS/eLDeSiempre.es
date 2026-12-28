@@ -1,5 +1,6 @@
 import { mostrarToast } from '../core/toast.js';
 import { $, escapeHTML } from '../core/dom.js';
+import { logHerramienta } from '../core/logger.js';
 
 export const generarDork = () => {
   const url = $('#dork-input')?.value.trim() || '';
@@ -20,6 +21,7 @@ export const generarDork = () => {
   link.textContent = query;
   result.appendChild(link);
   result.style.color = 'var(--text-main)';
+  logHerramienta('Búsquedas OSINT', 'Generar', url, 'Enlace de búsqueda generado');
 };
 
 export const limpiarDorks = () => {
@@ -42,6 +44,7 @@ export const buscarIP = async () => {
     if (data.success) {
       result.innerHTML = `<strong>IP:</strong> ${escapeHTML(data.ip)}<br><strong>País:</strong> ${escapeHTML(data.country)}<br><strong>ISP:</strong> ${escapeHTML(data.connection?.isp || 'Desconocido')}`;
       result.style.color = 'var(--neon-green)';
+      logHerramienta('Búsquedas OSINT', 'Analizar', ip, 'Información de la IP obtenida');
     } else {
       result.textContent = 'IP no válida.';
       result.style.color = 'var(--danger)';
@@ -74,6 +77,7 @@ export const analizarDominio = async () => {
     if (addresses.length) {
       result.innerHTML = `<strong>IPs:</strong><br>${addresses.map((answer) => `- ${escapeHTML(answer.data)}`).join('<br>')}`;
       result.style.color = 'var(--neon-green)';
+      logHerramienta('Búsquedas OSINT', 'Analizar', domain, 'Dominio resuelto');
     } else {
       result.textContent = 'No encontrado.';
       result.style.color = 'var(--danger)';
@@ -106,6 +110,7 @@ export const analizarMAC = async () => {
       const vendor = await response.text();
       result.textContent = `Fabricante: ${vendor}`;
       result.style.color = 'var(--neon-green)';
+      logHerramienta('Búsquedas OSINT', 'Analizar', mac, 'Fabricante obtenido');
     } else {
       result.textContent = 'No encontrado.';
       result.style.color = 'var(--danger)';

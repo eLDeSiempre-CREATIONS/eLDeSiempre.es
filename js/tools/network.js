@@ -1,5 +1,6 @@
 import { mostrarToast } from '../core/toast.js';
 import { $ } from '../core/dom.js';
+import { logHerramienta } from '../core/logger.js';
 
 export const analizarHeaders = async () => {
   const url = $('#header-url')?.value.trim() || '';
@@ -21,6 +22,7 @@ export const analizarHeaders = async () => {
         'Nota: el proxy CORS no expone todas las cabeceras del servidor destino.',
       ].filter(Boolean).join('\n');
       result.style.color = 'var(--neon-gold)';
+      logHerramienta('Análisis Web', 'Analizar', url, 'Estado HTTP obtenido');
     } else {
       result.textContent = 'No se pudo obtener el estado HTTP.';
       result.style.color = 'var(--danger)';
@@ -40,6 +42,7 @@ export const analizarSSL = () => {
   if (url.toLowerCase().startsWith('https://')) {
     result.textContent = 'La URL usa HTTPS.';
     result.style.color = 'var(--neon-green)';
+    logHerramienta('Análisis Web', 'Analizar', url, 'HTTPS confirmado');
   } else {
     result.textContent = 'La URL no usa HTTPS.';
     result.style.color = 'var(--danger)';
@@ -59,6 +62,7 @@ export const analizarRobots = async () => {
     if (response.ok) {
       result.textContent = await response.text();
       result.style.color = 'var(--neon-green)';
+      logHerramienta('Análisis Web', 'Analizar', url, 'robots.txt obtenido');
     } else {
       result.textContent = 'No encontrado.';
       result.style.color = 'var(--danger)';
@@ -85,6 +89,7 @@ export const analizarWifi = () => {
   const tipo = connection.effectiveType || 'desconocido';
   result.textContent = `Bajada estimada: ${downlink}\nLatencia: ${rtt}\nTipo efectivo: ${tipo}`;
   result.style.color = 'var(--neon-green)';
+  logHerramienta('Análisis Web', 'Analizar', '', 'Medidas de conexión');
 };
 
 export const analizarDNS = async () => {
@@ -98,6 +103,7 @@ export const analizarDNS = async () => {
     if (!data.success) throw new Error('Sin datos');
     result.textContent = `IP pública: ${data.ip}\nISP: ${data.connection?.isp || 'Desconocido'}`;
     result.style.color = 'var(--neon-green)';
+    logHerramienta('Análisis Web', 'Analizar', '', 'IP pública obtenida');
   } catch {
     result.textContent = 'Error.';
     result.style.color = 'var(--danger)';

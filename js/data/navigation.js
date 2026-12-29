@@ -18,7 +18,6 @@ export const PAGE_CONFIG = Object.freeze({
   login: { nav: null, label: 'login', parent: 'index.html', command: 'su -' },
   reset: { nav: null, label: 'reset', parent: 'index.html', command: 'passwd' },
   perfil: { nav: null, label: 'perfil', parent: 'index.html', command: 'whoami' },
-  admin: { nav: null, label: 'admin', parent: 'index.html', command: 'sudo -i' },
 });
 
 const ROOT_SEGMENT = Object.freeze({ label: '/', href: 'index.html' });

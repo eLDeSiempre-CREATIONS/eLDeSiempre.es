@@ -33,6 +33,5 @@ export const CONFIG = Object.freeze({
     logHerramienta: '/herramientas.php',
     contacto: '/contacto.php',
     visita: '/visita.php',
-    admin: '/admin_api.php',
   }),
 });

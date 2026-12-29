@@ -2,9 +2,6 @@
 User-agent: *
 Allow: /
 
-Disallow: /_trash/
-Disallow: /api/
-Disallow: /admin.html
 Disallow: /perfil.html
 Disallow: /reset.html
 

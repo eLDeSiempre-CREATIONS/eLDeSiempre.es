@@ -2,71 +2,91 @@
 
 **Donde la seguridad y el conocimiento se encuentran.**
 
-**eLDeSiempre.es** es el directorio de referencia absoluto en español para el conocimiento técnico, la cultura hacker y el código abierto. No somos una academia; somos un repositorio masivo, curado y estructurado de los mejores recursos gratuitos (y de pago seleccionados), documentación, libros, herramientas y proyectos. 
+[eLDeSiempre.es](https://eldesiempre.es) es un directorio y centro de recursos técnico en español sobre ciberseguridad, cultura hacker, software libre, sistemas, redes y desarrollo seguro. Reúne guías propias, recursos gratuitos verificados, herramientas interactivas en el navegador y rutas de aprendizaje en una interfaz ligera y rápida.
 
-Nuestro objetivo es centralizar y organizar el conocimiento (estilo *Wikipedia* o *Archive.org*) para ahorrar horas de búsqueda a programadores, entusiastas de la electrónica, hackers y estudiantes de habla hispana.
-
----
-
-### 🚀 Características Principales
-
-*   **Directorio Unificado y Jerárquico (Privado):** Un árbol de conocimiento profundo que abarca múltiples disciplinas. Los recursos están estructurados por niveles (Categoría > Subcategoría > Recurso) para una navegación intuitiva:
-    *   **Formación:** Plataformas gratuitas, cursos, certificaciones (Microsoft Learn, Cisco).
-    *   **Programación:** Documentación oficial, repositorios y guías de desarrollo seguro.
-    *   **Ciberseguridad:** Red Team, Blue Team, OSINT, laboratorios vulnerables (HTB, TryHackMe) y herramientas (Nmap, Burp Suite, Exploit-DB).
-    *   **Electrónica y Hardware:** Datasheets, proyectos DIY, microcontroladores (Arduino, ESP32) y hardware de hacking (Proxmark3, Flipper Zero).
-    *   **Sistemas y Redes:** Distribuciones Linux, protocolos y manuales de administración.
-    *   **Documentación y Libros:** RFCs, estándares (W3C, ISO), bibliotecas y referentes hispanos.
-    *   *Sistema de votaciones (Upvotes) integrado para destacar los mejores recursos.*
-*   **Navegación tipo Terminal:** Interfaz inmersiva que simula una consola Linux. Árbol de directorios visual (`├──`), prompts de comandos y botón de retorno (`cd ..`) para evitar que el usuario se pierda.
-*   **Laboratorio de Herramientas (Público):** Más de 25 utilidades funcionales interactivas (OSINT, Redes, Criptografía, Análisis). Todas las acciones se registran de forma anónima en Discord para auditoría de seguridad.
-*   **Buscador Global (Ctrl+K):** Sistema de búsqueda rápida estilo *Spotlight* para encontrar cualquier recurso o herramienta al instante.
-*   **Sistema de Usuarios Completo:** Registro y login con verificación por correo, sesiones protegidas, perfiles personalizables (bio, habilidades, GitHub) y Autenticación en Dos Pasos (2FA por Email o App).
-*   **Diseño Adaptable:** Interfaz responsive con una identidad hacker unificada en negro y dorado, **Hack Nerd Font** incluida con el sitio y temas **oscuro y claro** coherentes, guardando la preferencia del usuario.
+> Este repositorio contiene únicamente el **sitio web público estático** publicado en GitHub Pages. La administración interna y el panel de gestión **no** forman parte del código ni de las páginas servidas públicamente aquí.
 
 ---
 
-### 🛠️ Arquitectura Técnica
+## 🚀 Qué encontrarás en el sitio
 
-El proyecto está construido priorizando el rendimiento extremo, la seguridad y la simplicidad, sin depender de frameworks pesados:
-
-*   **Frontend:** HTML5, CSS3 (Variables CSS para temas), **Hack Nerd Font** y **Vanilla JavaScript (Módulos ES6)**. Alojado en GitHub Pages.
-*   **Backend:** API RESTful desarrollada en **PHP 8.5** (Nginx + PHP 8.5-FPM) alojada en un VPS propio. Respuestas JSON estrictas.
-*   **Base de Datos:** MySQL, utilizando **PDO con Prepared Statements** y un diseño relacional jerárquico (Categorías con `parent_id`).
-*   **App Móvil:** WebView nativo de Android (Kotlin) con pantalla completa inmersiva (En desarrollo).
-*   **Control:** Alertas y notificaciones centralizadas en un canal privado de Discord mediante Webhooks.
-
-#### 🔒 Medidas de Seguridad Implementadas
-*   Credenciales de base de datos y correo aisladas en un archivo `.env` externo (bloqueado por Nginx).
-*   Control estricto de CORS y sesiones (`HttpOnly`, `Secure`, `SameSite=Strict`) desde PHP.
-*   Hashing de contraseñas mediante `password_hash` (Bcrypt) y `session_regenerate_id`.
-*   Protección de rutas privadas en el frontend (cortina JS) y validación obligatoria en el backend (PHP).
-*   Carga dinámica de recursos protegidos: el contenido solo viaja al cliente si hay una sesión válida.
-*   Rate Limiting contra ataques de fuerza bruta en login y anti-spam (Honeypot) en el formulario de contacto.
-*   Manejo global de excepciones (`set_exception_handler`) para no filtrar errores de SQL al frontend.
+- **Guías técnicas de seguridad (`guias.html` y páginas `<slug>.html`):**
+  - HTML semántico indexable, canonical propio, datos estructurados JSON-LD (`TechArticle`, `CollectionPage` y migas de pan), y entrada en `sitemap.xml`.
+  - Relacionadas por afinidad temática real y bloque de **cursos y recursos gratuitos recomendados según el tema de la guía**.
+- **Catálogo de recursos gratuitos (`js/data/free-learning.js`):**
+  - **105 recursos oficiales** (cursos, laboratorios prácticos y herramientas) con **etiquetas honestas** de coste: `100 % gratis`, `Gratis con cuenta` y `Nivel gratuito`.
+  - URLs oficiales de cada proveedor, clasificadas por categoría de seguridad/aprendizaje y sin promocionar cursos de pago como gratuitos.
+- **Biblioteca de recursos (`biblioteca.html`):** recursos, herramientas y referencias CVE organizados por categorías, con votos de la comunidad.
+- **Rutas de aprendizaje (`rutas.html`):** itinerarios secuenciales para avanzar paso a paso.
+- **Laboratorio de herramientas (`herramientas.html`):** 27 utilidades interactivas organizadas en 7 categorías (OSINT, redes, criptografía, desarrollo, análisis, etc.), ejecutadas en el cliente.
+- **Buscador global (`Ctrl+K` o `Cmd+K`):** búsqueda rápida de guías, recursos y herramientas sin recargar la página.
+- **Navegación tipo terminal:** migas de pan con estética de consola Linux y comando contextual según la página.
+- **Cuenta de usuario opcional (`login.html`, `perfil.html`, `reset.html`):** registro e inicio de sesión con verificación por correo y opción de segundo factor (2FA por email o aplicación TOTP), edición de perfil y progreso. Las guías, el catálogo, el buscador y las herramientas son de acceso libre y público.
+- **Diseño adaptable:** temas **oscuro y claro** con preferencia guardada, identidad en negro y dorado, fuente **Hack Nerd Font** alojada en el propio sitio (con su licencia en `assets/fonts/`), diseño responsive y `manifest.webmanifest`.
 
 ---
 
-### 💰 Apoya el Proyecto
+## 🛠️ Estructura y arquitectura
 
-Este es un proyecto 100% gratuito y sin ánimo de lucro. Si te ha sido de ayuda y quieres contribuir a mantener los servidores (VPS, dominio y correos) y el desarrollo continuo, puedes hacerlo a través de:
+Sitio estático construido con **HTML5, CSS3 y JavaScript nativo (módulos ES6)** sin frameworks ni paso de compilación. Se despliega automáticamente en **GitHub Pages** al hacer push a la rama `main` (con `.nojekyll` activo para servir todos los assets estáticos directamente).
 
-*   **PayPal:** [Donar con PayPal](https://www.paypal.biz/ldesiem)
-*   **Bitcoin (BTC):** `bc1qncwax6ehsrhhphgsvdypy0nhpa2848mjkth320`
-*   **Ethereum (ETH):** `0x671233AE15A16ff6424e831504CB6C749345B08D`
-*   **Solana (SOL):** `7iVeci47L9mLKouKEQB9siiSdG3QCESDrPnQgrD7xMx`
+```text
+index.html                 Portada
+guias.html                 Índice de guías (tarjetas + JSON-LD CollectionPage)
+<slug>.html                Páginas individuales de guía (canonical propio)
+herramientas.html          Laboratorio de herramientas interactivas
+biblioteca.html            Directorio de recursos y herramientas
+rutas.html                 Rutas de aprendizaje
+contacto.html              Formulario de contacto
+login.html / perfil.html / reset.html   Gestión básica de cuenta de usuario
+guia.html                  Compatibilidad de enlaces antiguos por parámetro
+partials/                  Fragmentos HTML compartidos (modales de herramientas)
+js/                        Módulos ES6: datos, biblioteca, herramientas, layout, auth y perfil
+assets/                    Fuentes, licencias y recursos gráficos
+styles.css                 Estilos globales y temas oscuro/claro
+sitemap.xml / robots.txt   Indexación y directivas para rastreadores
+```
+
+### Integración con servicios externos
+
+Las páginas estáticas funcionan de forma autónoma. Las funciones dinámicas (inicio de sesión, perfil, votos, contacto y consulta de catálogo adicional) realizan llamadas `fetch` a la API pública del proyecto bajo el dominio oficial, enviando cookies de sesión seguras solo a dicho origen.
+
+### Buenas prácticas del código público
+
+- Módulos ES6 con separación por responsabilidad (`core/`, `data/`, `library/`, `tools/`, `ui/`, `auth/`, `profile/`, `pages/`).
+- Sanitización y escape de contenido dinámico antes de insertarlo en el DOM (`js/core/sanitize.js` y helpers de `js/core/dom.js`).
+- Enlaces externos en nueva pestaña con `rel="noopener noreferrer"` y URLs oficiales verificadas.
+- Sin credenciales, tokens privados, paneles internos ni rutas de servidor en los archivos del repositorio.
 
 ---
 
-### 🔗 Enlaces Oficiales
+## 🔒 Seguridad
 
-*   **Sitio Web:** [https://eldesiempre.es](https://eldesiempre.es)
-*   **Discord:** [Únete a la comunidad](https://discord.gg/EakygHQwUu)
-*   **Twitter/X:** [@eLDeSiempre_TTV](https://x.com/eLDeSiempre_TTV)
-*   **Twitch:** [eldesiempre](https://www.twitch.tv/eldesiempre)
-*   **YouTube:** [eLDeSiempreOfficial](https://www.youtube.com/@eLDeSiempreOfficial)
-*   **Instagram:** [@__eldesiempre__](https://www.instagram.com/__eldesiempre__/)
-*   **TikTok:** [@eldesiempre_ttv](https://www.tiktok.com/@eldesiempre_ttv)
+Si encuentras una vulnerabilidad, por favor **no abras una incidencia pública** en GitHub. Consulta nuestra [Política de Seguridad](SECURITY.md) para conocer los canales privados de reporte, el alcance y los tiempos de respuesta.
 
 ---
+
+## 💰 Apoya el proyecto
+
+eLDeSiempre.es es un proyecto sin ánimo de lucro. Si te resulta útil y quieres ayudar a mantener el dominio, el hosting y el desarrollo continuo:
+
+- **PayPal:** [Donar con PayPal](https://www.paypal.biz/ldesiem)
+- **Bitcoin (BTC):** `bc1qncwax6ehsrhhphgsvdypy0nhpa2848mjkth320`
+- **Ethereum (ETH):** `0x671233AE15A16ff6424e831504CB6C749345B08D`
+- **Solana (SOL):** `7iVeci47L9mLKouKEQB9siiSdG3QCESDrPnQgrD7xMx`
+
+---
+
+## 🔗 Enlaces oficiales
+
+- **Sitio web:** [https://eldesiempre.es](https://eldesiempre.es)
+- **Discord:** [Únete a la comunidad](https://discord.gg/EakygHQwUu)
+- **Twitter / X:** [@eLDeSiempre_TTV](https://x.com/eLDeSiempre_TTV)
+- **Twitch:** [eldesiempre](https://www.twitch.tv/eldesiempre)
+- **YouTube:** [eLDeSiempreOfficial](https://www.youtube.com/@eLDeSiempreOfficial)
+- **Instagram:** [@__eldesiempre__](https://www.instagram.com/__eldesiempre__/)
+- **TikTok:** [@eldesiempre_ttv](https://www.tiktok.com/@eldesiempre_ttv)
+
+---
+
 *Hecho con 🖤, mucho ☕ y código por eLDeSiempre.*

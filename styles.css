@@ -3811,3 +3811,33 @@ body.light-mode {
         text-align: center;
     }
 }
+
+/* Recomendaciones gratuitas por temática (guías y categorías de herramientas) */
+.free-learning-recs {
+    margin-top: 28px;
+}
+.free-learning-recs .free-learning-recs-intro {
+    color: var(--text-muted);
+    margin: 0 0 16px;
+    font-size: 0.92rem;
+    line-height: 1.55;
+}
+.free-learning-recs-grid.grid-cards {
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+    margin-bottom: 14px;
+}
+.free-learning-recs .fl-card {
+    cursor: pointer;
+}
+.free-learning-recs-cta {
+    margin: 0;
+}
+.free-learning-recs-cta a {
+    color: var(--neon-blue);
+    text-decoration: none;
+    font-weight: 600;
+}
+.free-learning-recs-cta a:hover {
+    text-decoration: underline;
+}

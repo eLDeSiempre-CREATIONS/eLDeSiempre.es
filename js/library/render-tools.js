@@ -3,8 +3,9 @@ import { buildTerminalRoute } from '../data/navigation.js';
 import { escapeHTML, safeUrl } from '../core/dom.js';
 import { bindTextFilter } from './filter.js';
 import { toolCardsHTML } from './tool-cards.js';
-import { FREE_LEARNING_GROUPS, getFreeLearningByGroup } from '../data/free-learning.js';
+import { FREE_LEARNING_GROUPS, FREE_LEARNING_ITEMS, getFreeLearningByGroup } from '../data/free-learning.js';
 import { mountFreeLearningExplorer, mountFreeLearningGroupPage } from './render-free-learning.js';
+import { inferTopicCategorySlug, recommendFreeLearning, renderFreeLearningRecommendations } from './recommend-free-learning.js';
 
 function terminalWindow(prompt, body) {
   return `
@@ -34,6 +35,37 @@ function webResourceCardsHTML(resources) {
       </a>
     `;
   }).join('');
+}
+
+function buildToolsCategoryRecText(categoriaActual, dataCat) {
+  const toolText = (dataCat.herramientas || []).map((t) => `${t.titulo} ${t.desc || ''} ${t.ideal || ''}`).join(' ');
+  const webText = (dataCat.recursosWeb || []).map((r) => `${r.titulo} ${r.desc || ''}`).join(' ');
+  return [categoriaActual, dataCat.titulo || '', dataCat.desc || '', toolText, webText].join(' ');
+}
+
+function renderToolsCategoryRecommendations(categoriaActual, dataCat) {
+  const text = buildToolsCategoryRecText(categoriaActual, dataCat);
+  const categorySlug = inferTopicCategorySlug(text, [categoriaActual, dataCat.titulo || '']);
+  const items = recommendFreeLearning({
+    items: FREE_LEARNING_ITEMS,
+    text,
+    categorySlug,
+    limit: 3,
+  });
+  if (!items.length) {
+    return `<section class="guide-related free-learning-recs" aria-labelledby="fl-recs-herramientas">
+      <h2 id="fl-recs-herramientas">Cursos y recursos gratuitos recomendados</h2>
+      <p class="free-learning-recs-intro">Para esta categoría puedes explorar el catálogo completo de recursos gratuitos verificados.</p>
+      <p class="free-learning-recs-cta"><a href="herramientas.html">Ver los 105 recursos gratuitos verificados →</a></p>
+    </section>`;
+  }
+  return renderFreeLearningRecommendations(items, {
+    heading: 'Cursos y recursos gratuitos recomendados',
+    headingId: 'fl-recs-herramientas',
+    intro: 'Formación y práctica gratis relacionada con esta categoría; cada tarjeta indica si es 100 % gratis, con cuenta o de nivel gratuito.',
+    ctaHref: 'herramientas.html',
+    ctaLabel: 'Ver los 105 recursos gratuitos verificados →',
+  });
 }
 
 export function renderToolsHome(contenedor) {
@@ -100,8 +132,12 @@ export function renderToolsCategory(contenedor, categoriaActual) {
       <input type="text" id="buscador-herramientas" class="tool-input" placeholder="grep 'herramienta'..." aria-label="Filtrar herramientas">
       <div class="grid-cards" id="lista-herramientas">${toolCardsHTML(categoriaActual)}${webResourceCardsHTML(dataCat.recursosWeb || [])}</div>
     `)}
+    <div id="free-learning-recs-slot"></div>
   `;
 
   const input = contenedor.querySelector('#buscador-herramientas');
   bindTextFilter(input, () => Array.from(contenedor.querySelectorAll('#lista-herramientas .tool-card')));
+
+  const recSlot = contenedor.querySelector('#free-learning-recs-slot');
+  if (recSlot) recSlot.innerHTML = renderToolsCategoryRecommendations(categoriaActual, dataCat);
 }

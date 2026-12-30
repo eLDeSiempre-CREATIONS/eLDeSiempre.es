@@ -1,7 +1,7 @@
 import { estructuraHerramientas } from '../data/tools-registry.js';
 import { escapeHTML } from '../core/dom.js';
 
-const FEATURED = ['dorks', 'ip', 'hash', 'pass', 'exif', 'wifi'];
+const FEATURED = ['dorks', 'ip', 'hash', 'pass', 'exif'];
 
 function findTool(id) {
   for (const [cat, data] of Object.entries(estructuraHerramientas)) {

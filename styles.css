@@ -3841,3 +3841,29 @@ body.light-mode {
 .free-learning-recs-cta a:hover {
     text-decoration: underline;
 }
+
+/* Cadena de aprendizaje, índice de rutas y enlace guía → ruta */
+.learning-chain { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin: 0 0 28px; }
+.learning-chain a { display: grid; gap: 4px; padding: 16px; border: 1px solid var(--border); border-radius: 12px; background: var(--card-bg); color: var(--text-main); text-decoration: none; }
+.learning-chain a:hover, .learning-chain a:focus-visible { border-color: var(--neon-green); }
+.learning-chain span { color: var(--neon-gold); font-family: var(--font-mono); font-size: 0.8rem; }
+.learning-chain strong { color: var(--text-bright); }
+.learning-chain small { color: var(--text-muted); }
+.route-index { margin-top: 32px; }
+.route-index ul { padding-left: 1.2rem; line-height: 1.9; }
+.route-index a, .guide-route a { color: var(--neon-green); }
+.guide-route { margin: 24px 0 0; color: var(--text-muted); }
+.lesson-toc { line-height: 1.9; padding-left: 1.4rem; }
+.lesson-toc a { color: var(--neon-green); }
+.lesson-static { margin-top: 20px; scroll-margin-top: 120px; }
+.seo-list { display: grid; gap: 8px; padding-left: 1.2rem; color: var(--text-muted); }
+.seo-list a { color: var(--neon-green); }
+
+/* Acceso */
+.auth-aside { max-width: 420px; }
+.auth-aside h1 { margin: 6px 0 14px; color: var(--text-bright); font-size: 1.9rem; line-height: 1.2; }
+.auth-aside ul { padding-left: 1.1rem; margin: 0 0 16px; line-height: 1.8; }
+.auth-aside a, .auth-logged a { color: var(--neon-green); }
+.password-toggle { justify-self: start; align-self: flex-start; margin-top: 6px; padding: 2px 0; border: 0; background: none; color: var(--neon-green); font: inherit; font-size: 0.85rem; cursor: pointer; }
+.field-help { display: block; margin-top: 6px; color: var(--text-muted); }
+.auth-logged { flex-basis: 100%; grid-column: 1 / -1; padding: 12px 16px; border: 1px solid var(--border); border-radius: 10px; background: var(--card-bg); }

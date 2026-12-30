@@ -4,7 +4,7 @@ import { escapeHTML, safeUrl } from '../core/dom.js';
 import { bindTextFilter } from './filter.js';
 import { toolCardsHTML } from './tool-cards.js';
 import { FREE_LEARNING_GROUPS, FREE_LEARNING_ITEMS, getFreeLearningByGroup } from '../data/free-learning.js';
-import { mountFreeLearningExplorer, mountFreeLearningGroupPage } from './render-free-learning.js';
+import { mountFreeLearningGroupPage } from './render-free-learning.js';
 import { inferTopicCategorySlug, recommendFreeLearning, renderFreeLearningRecommendations } from './recommend-free-learning.js';
 
 function terminalWindow(prompt, body) {
@@ -94,9 +94,8 @@ export function renderToolsHome(contenedor) {
     <h2 class="terminal-title">Herramientas técnicas</h2>
     <p class="terminal-intro">Utilidades para explorar conceptos y realizar tareas técnicas desde el navegador. Revisa cada herramienta y úsala únicamente en sistemas y entornos autorizados.</p>
     <div class="folder-grid">${categories}${freeFolders}</div>
-  `) + '<section class="fl-home-block" id="catalogo-gratuito-oficial" aria-label="Catálogo de recursos gratuitos oficiales"></section>';
-
-  mountFreeLearningExplorer(contenedor.querySelector('#catalogo-gratuito-oficial'), { mode: 'full' });
+    <p class="section-more"><a class="btn-secondary" href="biblioteca.html#biblioteca-aprende-gratis">Buscar entre los ${FREE_LEARNING_ITEMS.length} cursos y recursos gratuitos →</a></p>
+  `);
 }
 
 export function renderToolsCategory(contenedor, categoriaActual) {

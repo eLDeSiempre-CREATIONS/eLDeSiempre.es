@@ -35,6 +35,17 @@
     <div id="site-terminal" class="site-terminal"></div>
     <main id="main-content" class="container page-main auth-layout">
 
+        <aside class="auth-aside">
+            <p class="section-kicker">TU CUENTA</p>
+            <h1>Aprende y guarda tu avance</h1>
+            <ul>
+                <li>Guarda el progreso de tus rutas y desbloquea lecciones.</li>
+                <li>Vota los recursos que te han servido.</li>
+                <li>Protege tu acceso con verificación en dos pasos.</li>
+            </ul>
+            <p>No hace falta cuenta para leer <a href="guias.html">guías</a>, usar <a href="herramientas.html">herramientas</a> ni consultar la <a href="biblioteca.html">biblioteca</a>.</p>
+        </aside>
+
         <form class="auth-form" id="form-login">
             <p class="terminal-eyebrow">root@eldesiempre:~# <span>su -</span></p>
             <h2>Iniciar Sesión</h2>
@@ -70,7 +81,8 @@
             </div>
             <div class="form-field">
                 <label for="reg-contrasena">Contraseña</label>
-                <input type="password" id="reg-contrasena" placeholder="Mínimo 8 caracteres" minlength="8" maxlength="200" autocomplete="new-password" required>
+                <input type="password" id="reg-contrasena" placeholder="Mínimo 8 caracteres" minlength="8" maxlength="200" autocomplete="new-password" aria-describedby="reg-ayuda" required>
+                <small id="reg-ayuda" class="field-help">8 caracteres como mínimo. Una frase larga es más segura que símbolos sueltos.</small>
             </div>
             <button type="submit" class="btn-secondary form-submit">Registrarse</button>
             <p class="auth-switch">¿Ya tienes cuenta? <a href="#" data-auth-toggle>Inicia sesión</a></p>

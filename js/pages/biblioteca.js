@@ -5,10 +5,13 @@ import { mountFreeLearningExplorer } from '../library/render-free-learning.js';
 
 initPage({
   page: 'biblioteca',
-  requireAuth: true,
   onReady: () => {
     initVotes();
     initLibraryRouter();
-    mountFreeLearningExplorer(document.getElementById('biblioteca-aprende-gratis'), { mode: 'full' });
+    const catalog = document.getElementById('biblioteca-aprende-gratis');
+    const params = new URLSearchParams(window.location.search);
+    // Dentro de un directorio el catálogo completo solo alarga la página.
+    if (params.has('tipo') || params.has('cat')) catalog.hidden = true;
+    else mountFreeLearningExplorer(catalog, { mode: 'full' });
   },
 });

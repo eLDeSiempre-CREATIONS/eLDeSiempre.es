@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="description" content="Del bit a la instrucción: registros, memoria, pila y depuración.">
+    <meta name="robots" content="index, follow">
+    <meta property="og:site_name" content="eLDeSiempre">
+    <meta property="og:title" content="Ruta: Arquitectura y ensamblador | eLDeSiempre">
+    <meta property="og:description" content="Del bit a la instrucción: registros, memoria, pila y depuración.">
+    <meta property="og:image" content="https://eldesiempre.es/assets/portada.jpg">
+    <meta property="og:url" content="https://eldesiempre.es/ruta-ensamblador.html">
+    <meta name="theme-color" content="#090909">
+    <link rel="canonical" href="https://eldesiempre.es/ruta-ensamblador.html">
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://eldesiempre.es/"},{"@type":"ListItem","position":2,"name":"Rutas","item":"https://eldesiempre.es/rutas.html"},{"@type":"ListItem","position":3,"name":"Arquitectura y ensamblador","item":"https://eldesiempre.es/ruta-ensamblador.html"}]},{"@type":"Course","name":"Arquitectura y ensamblador","description":"Del bit a la instrucción: registros, memoria, pila y depuración.","url":"https://eldesiempre.es/ruta-ensamblador.html","inLanguage":"es","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"eLDeSiempre","url":"https://eldesiempre.es/"}}]}</script>
+    <title>Ruta: Arquitectura y ensamblador | eLDeSiempre</title>
+    <link rel="icon" type="image/png" href="assets/logo.png">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="manifest" href="manifest.webmanifest">
+</head>
+<body data-page="rutas">
+    <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+    <header id="site-header" class="site-header"></header>
+    <div id="site-terminal" class="site-terminal"></div>
+    <main id="main-content" class="container page-main">
+        <p class="section-kicker">RUTA FORMATIVA <span>/</span> 4 LECCIONES</p>
+        <h1>Arquitectura y ensamblador</h1>
+        <p class="section-intro section-intro--left">Del bit a la instrucción: registros, memoria, pila y depuración.</p>
+        <section class="home-section" aria-labelledby="ruta-lecciones">
+            <h2 id="ruta-lecciones">1. Lecciones</h2>
+            <ol class="lesson-toc">
+                <li><a href="#ensamblador-maquina-instrucciones">De los bits a las instrucciones</a></li>
+                <li><a href="#ensamblador-registros">Registros y operaciones básicas</a></li>
+                <li><a href="#ensamblador-sintaxis-flujo">Sintaxis, saltos y flujo de control</a></li>
+                <li><a href="#ensamblador-memoria-pila">Memoria, pila y depuración</a></li>
+            </ol>
+            <article class="guide-article lesson-static" id="ensamblador-maquina-instrucciones">
+                <h3>1. De los bits a las instrucciones</h3>
+                <p class="learning-lesson-summary">Relaciona el código máquina con el conjunto de instrucciones de una CPU.</p>
+                <div class="guide-content"><h4>La arquitectura define el lenguaje</h4><p>Una CPU ejecuta instrucciones codificadas en bits. El conjunto de instrucciones, o ISA, define qué operaciones existen, qué registros hay y cómo se representan los datos.</p><p>El ensamblador ofrece nombres legibles para esas instrucciones. Diferentes arquitecturas, como x86-64 y ARM, tienen conjuntos de instrucciones distintos.</p><h5>Ejercicio</h5><p>Explica por qué un programa compilado para una arquitectura puede no ejecutarse directamente en otra.</p></div>
+                <p><a href="rutas.html?ruta=ensamblador&amp;leccion=ensamblador-maquina-instrucciones">Guardar mi progreso en esta lección →</a></p>
+            </article>
+            <article class="guide-article lesson-static" id="ensamblador-registros">
+                <h3>2. Registros y operaciones básicas</h3>
+                <p class="learning-lesson-summary">Reconoce registros y operaciones sencillas en un simulador educativo.</p>
+                <div class="guide-content"><h4>Datos cerca de la CPU</h4><p>Los registros son pequeñas ubicaciones de alta velocidad dentro de la CPU. Instrucciones aritméticas y de movimiento operan sobre registros o memoria, según la arquitectura.</p><p>Practica con un simulador local y documentación de referencia. Los ejemplos de esta ruta son educativos y no requieren analizar ni modificar sistemas de terceros.</p><h5>Ejercicio</h5><p>En un simulador de ensamblador, sigue paso a paso una operación que suma dos valores y señala cómo cambia el registro de destino.</p></div>
+                <p><a href="rutas.html?ruta=ensamblador&amp;leccion=ensamblador-registros">Guardar mi progreso en esta lección →</a></p>
+            </article>
+            <article class="guide-article lesson-static" id="ensamblador-sintaxis-flujo">
+                <h3>3. Sintaxis, saltos y flujo de control</h3>
+                <p class="learning-lesson-summary">Lee etiquetas y saltos condicionales en pequeños programas de demostración.</p>
+                <div class="guide-content"><h4>Instrucciones que cambian el flujo</h4><p>Las instrucciones de comparación actualizan indicadores de estado. Un salto condicional decide qué instrucción ejecutar a continuación. Las etiquetas permiten nombrar destinos dentro del programa.</p><p>Los detalles exactos dependen de la arquitectura y de la sintaxis del ensamblador empleado, así que consulta la referencia del simulador elegido.</p><h5>Ejercicio</h5><p>En un entorno didáctico, sigue una comparación y un salto para explicar por qué el programa toma uno u otro camino.</p></div>
+                <p><a href="rutas.html?ruta=ensamblador&amp;leccion=ensamblador-sintaxis-flujo">Guardar mi progreso en esta lección →</a></p>
+            </article>
+            <article class="guide-article lesson-static" id="ensamblador-memoria-pila">
+                <h3>4. Memoria, pila y depuración</h3>
+                <p class="learning-lesson-summary">Entiende el propósito de la pila y practica depuración en un entorno aislado.</p>
+                <div class="guide-content"><h4>Memoria organizada</h4><p>La pila suele guardar datos temporales de llamadas a funciones, como direcciones de retorno y valores locales. El convenio de llamada determina cómo se pasan argumentos y qué registros deben conservarse.</p><p>Usa ejemplos pequeños en un simulador local. No ejecutes binarios desconocidos en tu equipo principal y no alteres software ajeno.</p><h5>Ejercicio</h5><p>Observa cómo cambia el puntero de pila al entrar y salir de una función de demostración en el simulador.</p></div>
+                <p><a href="rutas.html?ruta=ensamblador&amp;leccion=ensamblador-memoria-pila">Guardar mi progreso en esta lección →</a></p>
+            </article>
+        </section>
+        <section class="home-section" aria-labelledby="ruta-guias">
+            <h2 id="ruta-guias">2. Guías para profundizar</h2>
+            <div class="grid-cards">
+                <a class="card" href="desafios.html">
+                    <h3>Desafíos prácticos de ciberseguridad (wargames): cómo aprender resolviéndolos</h3>
+                    <p>Cómo aprender seguridad practicando en laboratorios legales y wargames como OverTheWire: qué enseña cada juego, cómo conectar por SSH o web y cómo re…</p>
+                    <span class="guia-cta">Leer guía →</span>
+                </a>
+            </div>
+        </section>
+        <section class="home-section" aria-labelledby="ruta-recursos">
+            <h2 id="ruta-recursos">4. Cursos y recursos gratuitos</h2>
+            <div class="grid-cards">
+                <a class="card" href="https://pwn.college/" target="_blank" rel="noopener noreferrer">
+                    <h3>pwn.college — Dojo abierto de sistemas y binarios</h3>
+                    <p>Plataforma educativa abierta y gratuita de Arizona State University para aprender Linux, programación en C, ensamblador, explotación de memoria y seg…</p>
+                    <span class="guia-cta">Gratis con cuenta ↗</span>
+                </a>
+                <a class="card" href="https://github.com/NationalSecurityAgency/ghidra" target="_blank" rel="noopener noreferrer">
+                    <h3>Ghidra — Ingeniería inversa de la NSA</h3>
+                    <p>Framework de ingeniería inversa y desensamblador/descompilador gratuito y open source desarrollado por la NSA.</p>
+                    <span class="guia-cta">100 % gratis ↗</span>
+                </a>
+                <a class="card" href="https://github.com/radareorg/radare2" target="_blank" rel="noopener noreferrer">
+                    <h3>radare2 — Framework de ingeniería inversa UNIX</h3>
+                    <p>Conjunto de herramientas open source y gratuitas de línea de comandos para reversing, análisis estático y dinámico y manipulación de binarios.</p>
+                    <span class="guia-cta">100 % gratis ↗</span>
+                </a>
+                <a class="card" href="https://x64dbg.com/" target="_blank" rel="noopener noreferrer">
+                    <h3>x64dbg — Depurador de binarios Windows</h3>
+                    <p>Depurador en espacio de usuario para Windows (x32/x64) gratuito y open source, orientado a reversing y análisis de malware.</p>
+                    <span class="guia-cta">100 % gratis ↗</span>
+                </a>
+                <a class="card" href="https://overthewire.org/wargames/" target="_blank" rel="noopener noreferrer">
+                    <h3>OverTheWire — Wargames por SSH (Bandit y más)</h3>
+                    <p>Wargames clásicos y 100 % gratuitos por SSH o navegador (Bandit, Leviathan, Natas, Narnia…). Sin registro previo: se entra directamente con usuario d…</p>
+                    <span class="guia-cta">100 % gratis ↗</span>
+                </a>
+            </div>
+        </section>
+        <div class="page-actions">
+            <a href="rutas.html" class="btn-secondary">← Todas las rutas</a>
+            <a href="biblioteca.html" class="btn-secondary">Biblioteca</a>
+            <a href="ruta-seguridad-defensiva.html" class="btn-primary">Siguiente ruta: Ciberseguridad defensiva y uso responsable →</a>
+        </div>
+    </main>
+    <footer id="site-footer" class="site-footer"></footer>
+    <div id="site-modals"></div>
+    <div id="toast-container" role="status" aria-live="polite"></div>
+    <script type="module" src="js/pages/ruta.js"></script>
+</body>
+</html>

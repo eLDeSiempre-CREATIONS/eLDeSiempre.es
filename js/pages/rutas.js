@@ -87,6 +87,7 @@ function renderPath(path, loggedIn) {
         <span class="learning-card-kicker">RUTA FORMATIVA · ${path.completed}/${path.total} COMPLETADAS</span>
         <h2 id="learning-route-title">${escapeHTML(path.title)}</h2>
         <p>${escapeHTML(path.description)}</p>
+        <p><a class="btn-secondary" href="ruta-${encodeURIComponent(path.slug)}.html">Guías, herramientas y cursos de esta ruta →</a></p>
       </header>
       ${!loggedIn ? '<p class="learning-account-note">Puedes empezar por la primera lección. Inicia sesión para marcarla como completada y guardar el avance que desbloquea las siguientes.</p>' : ''}
       <ol class="learning-steps">${lessons}</ol>

@@ -118,6 +118,8 @@ function filterFreeLearningItems(items, { query = '', cost = '', group = '', kin
   ));
 }
 
+const PAGE_SIZE = 20;
+
 export function mountFreeLearningExplorer(container, options = {}) {
   if (!container || container.dataset.flMounted === '1') return;
   container.dataset.flMounted = '1';
@@ -187,7 +189,8 @@ export function mountFreeLearningExplorer(container, options = {}) {
       </div>
     </div>
     <p class="fl-count" aria-live="polite">${counts.total} recursos oficiales verificados</p>
-    <div class="grid-cards fl-grid" data-fl-grid>${FREE_LEARNING_ITEMS.map(freeLearningCardHTML).join('')}</div>
+    <div class="grid-cards fl-grid" data-fl-grid>${FREE_LEARNING_ITEMS.slice(0, PAGE_SIZE).map(freeLearningCardHTML).join('')}</div>
+    <p class="section-more"><button type="button" class="btn-secondary" data-fl-more${counts.total > PAGE_SIZE ? '' : ' hidden'}>Mostrar más recursos</button></p>
     <div class="fl-empty empty-state" data-fl-empty hidden>
       <p>Ningún recurso coincide con estos filtros.</p>
       <button type="button" class="btn-secondary" data-fl-reset>Limpiar filtros</button>
@@ -204,14 +207,23 @@ export function mountFreeLearningExplorer(container, options = {}) {
   const count = container.querySelector('.fl-count');
   const empty = container.querySelector('[data-fl-empty]');
 
-  const apply = () => {
+  const more = container.querySelector('[data-fl-more]');
+  let visible = PAGE_SIZE;
+  more?.addEventListener('click', () => {
+    visible += PAGE_SIZE;
+    apply(false);
+  });
+
+  const apply = (restart = true) => {
+    if (restart) visible = PAGE_SIZE;
     const filtered = filterFreeLearningItems(FREE_LEARNING_ITEMS, {
       query: search ? search.value : '',
       cost: cost ? cost.value : '',
       group: group ? group.value : '',
       kind: kind ? kind.value : '',
     });
-    if (grid) grid.innerHTML = filtered.map(freeLearningCardHTML).join('');
+    if (grid) grid.innerHTML = filtered.slice(0, visible).map(freeLearningCardHTML).join('');
+    if (more) more.hidden = filtered.length <= visible;
     if (count) {
       count.textContent = filtered.length === counts.total
         ? `${counts.total} recursos oficiales verificados`

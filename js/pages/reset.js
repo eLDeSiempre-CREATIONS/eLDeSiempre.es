@@ -8,6 +8,11 @@ function initReset() {
   const form = $('#form-reset');
   if (!form) return;
 
+  if (!new URLSearchParams(window.location.search).get('token')) {
+    form.querySelector('.tool-help').innerHTML = 'Este enlace no es válido o ha caducado. <a href="login.html">Pide uno nuevo</a> con «¿Olvidaste tu contraseña?».';
+    form.querySelectorAll('input, button[type="submit"]').forEach((el) => { el.disabled = true; });
+  }
+
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
 
@@ -35,6 +40,8 @@ function initReset() {
         setTimeout(() => {
           window.location.href = 'login.html';
         }, 2000);
+      } else {
+        mostrarToast(result.message || 'No se pudo cambiar la contraseña.', 'error');
       }
     } catch (error) {
       mostrarToast(error.message, 'error');

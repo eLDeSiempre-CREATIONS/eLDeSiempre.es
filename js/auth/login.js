@@ -20,7 +20,30 @@ function redirectTarget() {
   }
 }
 
+function enhanceForms() {
+  document.querySelectorAll('input[type="password"]').forEach((input) => {
+    const toggle = document.createElement('button');
+    toggle.type = 'button';
+    toggle.className = 'password-toggle';
+    toggle.textContent = 'Mostrar contraseña';
+    toggle.setAttribute('aria-pressed', 'false');
+    toggle.addEventListener('click', () => {
+      const show = input.type === 'password';
+      input.type = show ? 'text' : 'password';
+      toggle.textContent = show ? 'Ocultar contraseña' : 'Mostrar contraseña';
+      toggle.setAttribute('aria-pressed', String(show));
+    });
+    input.after(toggle);
+  });
+  for (const [field, button] of [['#input-codigo-2fa', '#btn-verificar-2fa'], ['#forgot-email', '#btn-enviar-reset']]) {
+    $(field)?.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter') { event.preventDefault(); $(button)?.click(); }
+    });
+  }
+}
+
 export function initLogin() {
+  enhanceForms();
   const formLogin = $('#form-login');
   const formRegistro = $('#form-registro');
   const params = new URLSearchParams(window.location.search);
@@ -41,6 +64,8 @@ export function initLogin() {
     if (formLogin) formLogin.hidden = true;
     if (formRegistro) formRegistro.hidden = false;
   };
+
+  if (params.get('registro') === '1') showRegister();
 
   window.toggleAuthForms = (event) => {
     if (event) event.preventDefault();
@@ -97,6 +122,8 @@ export function initLogin() {
               window.location.href = redirectTarget();
             }, 1000);
           }
+        } else {
+          mostrarToast(result.message || 'No se pudo iniciar sesión.', 'error');
         }
       } catch (error) {
         mostrarToast(error.message, 'error');
@@ -122,6 +149,8 @@ export function initLogin() {
           mostrarToast('Registro exitoso. Revisa tu correo.', 'success');
           formRegistro.reset();
           showLogin();
+        } else {
+          mostrarToast(result.message || 'No se pudo completar el registro.', 'error');
         }
       } catch (error) {
         mostrarToast(error.message, 'error');

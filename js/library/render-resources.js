@@ -194,6 +194,7 @@ async function renderCategoryContents(container, category, root) {
   let resources = [];
   let votes = [];
   let errorMessage = '';
+  let needsLogin = false;
 
   try {
     const result = await http.get(`${CONFIG.ENDPOINTS.obtenerRecursos}?slug=${encodeURIComponent(category.slug)}`);
@@ -204,7 +205,8 @@ async function renderCategoryContents(container, category, root) {
       votes = Array.isArray(result.votos) ? result.votos.map(Number) : [];
     }
   } catch (error) {
-    errorMessage = error.message;
+    if (error.status === 401) needsLogin = true;
+    else errorMessage = error.message;
   }
 
   const toolsHTML = relatedTools.map(([slug, group]) => `
@@ -221,10 +223,13 @@ async function renderCategoryContents(container, category, root) {
       <ul class="resource-list" id="lista-recursos">${renderResourceItems(resources, votes)}</ul>
     `
     : '';
+  const loginHref = `login.html?redirect=${encodeURIComponent(`biblioteca.html${window.location.search}`)}`;
   const errorHTML = errorMessage
     ? `<p class="empty-state">[!] Error al cargar los recursos: ${escapeHTML(errorMessage)}</p>`
-    : '';
-  const emptyHTML = !resources.length && !relatedTools.length && !externalTools.length && !errorMessage
+    : needsLogin
+      ? `<p class="empty-state">Las fichas paso a paso de este directorio necesitan cuenta. <a href="${loginHref}">Inicia sesión</a> o consulta los <a href="biblioteca.html#biblioteca-aprende-gratis">cursos y recursos abiertos</a>.</p>`
+      : '';
+  const emptyHTML = !resources.length && !relatedTools.length && !externalTools.length && !errorMessage && !needsLogin
     ? '<p class="empty-state">[!] No hay recursos publicados en este directorio.</p>'
     : '';
 

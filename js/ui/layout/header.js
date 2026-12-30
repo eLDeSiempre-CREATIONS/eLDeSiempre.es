@@ -7,7 +7,7 @@ export function renderHeader() {
 
   return `
     <a class="logo-container" href="index.html" aria-label="eLDeSiempre.es, ir al inicio">
-      <img src="assets/logo.png" alt="" class="logo-img" width="30" height="30" data-logo>
+      <img src="assets/logo-96.png" alt="" class="logo-img" width="30" height="30" data-logo>
       <span class="logo-text">eLDeSiempre<span>.es</span></span>
     </a>
     <nav class="site-nav" id="site-nav" aria-label="Navegación principal">

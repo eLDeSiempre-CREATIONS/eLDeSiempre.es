@@ -14,7 +14,7 @@ function redirectTarget() {
     if (target.origin !== window.location.origin) return 'biblioteca.html';
     if (!/\.html$/.test(target.pathname)) return 'biblioteca.html';
     if (/\/login\.html$/.test(target.pathname)) return 'biblioteca.html';
-    return `${target.pathname}${target.search}${target.hash}`;
+    return target.href;
   } catch {
     return 'biblioteca.html';
   }

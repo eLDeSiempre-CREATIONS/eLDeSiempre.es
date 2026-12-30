@@ -1,9 +1,18 @@
-const BLOCKED_TAGS = new Set([
-  'script', 'iframe', 'object', 'embed', 'base', 'meta', 'link',
-  'form', 'input', 'button', 'textarea', 'select', 'style',
+const ALLOWED_TAGS = new Set([
+  'a', 'abbr', 'b', 'blockquote', 'br', 'code', 'dd', 'div', 'dl', 'dt', 'em',
+  'figcaption', 'figure', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'hr', 'i', 'img',
+  'kbd', 'li', 'mark', 'ol', 'p', 'pre', 'samp', 'section', 'small', 'span',
+  'strong', 'sub', 'sup', 'table', 'tbody', 'td', 'tfoot', 'th', 'thead', 'tr', 'ul',
 ]);
 
-const URL_ATTRIBUTES = new Set(['href', 'src', 'poster', 'action', 'formaction', 'xlink:href']);
+// Se descartan con todo su contenido; el resto de etiquetas no permitidas conserva el texto.
+const DROPPED_TAGS = new Set(['script', 'style', 'iframe', 'object', 'embed', 'template', 'noscript']);
+
+const ALLOWED_ATTRIBUTES = new Set([
+  'alt', 'class', 'colspan', 'height', 'href', 'rel', 'rowspan', 'src', 'target', 'title', 'width',
+]);
+
+const URL_ATTRIBUTES = new Set(['href', 'src']);
 
 function isSafeUrl(value, attribute) {
   const raw = String(value ?? '').trim();
@@ -29,18 +38,19 @@ export function sanitizeHTML(html) {
   if (!root) return '';
 
   root.querySelectorAll('*').forEach((element) => {
-    if (BLOCKED_TAGS.has(element.tagName.toLowerCase())) {
+    const tag = element.tagName.toLowerCase();
+    if (element.namespaceURI !== 'http://www.w3.org/1999/xhtml' || DROPPED_TAGS.has(tag)) {
       element.remove();
+      return;
+    }
+    if (!ALLOWED_TAGS.has(tag)) {
+      element.replaceWith(...element.childNodes);
       return;
     }
 
     Array.from(element.attributes).forEach((attribute) => {
       const name = attribute.name.toLowerCase();
-      if (name.startsWith('on') || name === 'srcdoc' || name === 'ping' || name === 'srcset' || name === 'imagesrcset') {
-        element.removeAttribute(attribute.name);
-        return;
-      }
-      if (URL_ATTRIBUTES.has(name) && !isSafeUrl(attribute.value, name)) {
+      if (!ALLOWED_ATTRIBUTES.has(name) || (URL_ATTRIBUTES.has(name) && !isSafeUrl(attribute.value, name))) {
         element.removeAttribute(attribute.name);
       }
     });

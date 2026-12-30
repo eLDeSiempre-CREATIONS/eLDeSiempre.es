@@ -55,10 +55,12 @@ export const generarPassword = () => {
   }
 
   let password = '';
-  const array = new Uint32Array(length);
-  window.crypto.getRandomValues(array);
-  for (let i = 0; i < length; i++) {
-    password += chars[array[i] % chars.length];
+  // Se descartan los valores del tramo final para que todos los caracteres sean igual de probables.
+  const limit = 2 ** 32 - (2 ** 32 % chars.length);
+  const random = new Uint32Array(1);
+  while (password.length < length) {
+    window.crypto.getRandomValues(random);
+    if (random[0] < limit) password += chars[random[0] % chars.length];
   }
 
   result.textContent = password;

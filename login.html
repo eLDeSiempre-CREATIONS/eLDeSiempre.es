@@ -2,6 +2,7 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.eldesiempre.es https://api.allorigins.win https://ipwho.is https://dns.google https://api.macvendors.com https://services.nvd.nist.gov https://cve.circl.lu; object-src 'none'; base-uri 'self'; form-action 'self'">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="description" content="Accede a tu cuenta de eLDeSiempre para guardar recursos, votar tus herramientas favoritas y seguir tu progreso en ciberseguridad.">
     <meta name="robots" content="noindex, follow">
@@ -23,7 +24,7 @@
     <link rel="alternate" hreflang="es" href="https://eldesiempre.es/login.html">
     <link rel="alternate" hreflang="x-default" href="https://eldesiempre.es/login.html">
     <title>Iniciar Sesión | eLDeSiempre.es</title>
-    <link rel="icon" type="image/png" href="assets/logo.png">
+    <link rel="icon" type="image/png" href="assets/logo-96.png">
     <link rel="stylesheet" href="styles.css">
     <link rel="manifest" href="manifest.webmanifest">
 
@@ -69,11 +70,11 @@
             <h2>Crear Cuenta</h2>
             <div class="form-field">
                 <label for="reg-nombre">Nombre completo</label>
-                <input type="text" id="reg-nombre" placeholder="Tu nombre" maxlength="120" autocomplete="name" required>
+                <input type="text" id="reg-nombre" placeholder="Tu nombre" maxlength="150" autocomplete="name" required>
             </div>
             <div class="form-field">
                 <label for="reg-usuario">Nombre de usuario</label>
-                <input type="text" id="reg-usuario" placeholder="usuario123" maxlength="40" autocomplete="username" required>
+                <input type="text" id="reg-usuario" placeholder="usuario123" maxlength="20" pattern="[a-zA-Z0-9_]{3,20}" title="3-20 caracteres alfanuméricos o guion bajo" autocomplete="username" required>
             </div>
             <div class="form-field">
                 <label for="reg-correo">Correo electrónico</label>

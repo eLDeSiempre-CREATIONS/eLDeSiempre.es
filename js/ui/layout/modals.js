@@ -26,7 +26,7 @@ export function renderGlobalModals() {
           <h3>3. Política de Cookies</h3>
           <p>Este sitio no utiliza cookies analíticas ni herramientas de seguimiento. El inicio de sesión puede utilizar almacenamiento técnico necesario para mantener la sesión.</p>
           <h3>4. Auditoría de Uso Interno</h3>
-          <p>Para garantizar la seguridad, registramos el uso de las herramientas y formularios públicos. Estos registros incluyen IP, fecha/hora y acción realizada. Los registros se envían a un canal privado de Discord y no se comparten con terceros. Conservación máxima: 90 días.</p>
+          <p>Para garantizar la seguridad, registramos el uso de las herramientas y formularios públicos. Estos registros incluyen IP, fecha/hora y acción realizada. Los registros no se comparten con terceros. Conservación máxima: 90 días.</p>
         </div>
       </div>
     </div>

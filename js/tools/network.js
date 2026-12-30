@@ -8,7 +8,7 @@ export const analizarHeaders = async () => {
   if (!result) return;
   if (!url) return mostrarToast('Introduce una URL', 'error');
 
-  const normalized = (url.startsWith('http') ? url : `https://${url}`).replace(/\/$/, '');
+  const normalized = (/^https?:\/\//i.test(url) ? url : `https://${url}`).replace(/\/$/, '');
   result.textContent = 'Analizando...';
   try {
     const response = await fetch(`https://api.allorigins.win/get?url=${encodeURIComponent(normalized)}`);
@@ -55,7 +55,7 @@ export const analizarRobots = async () => {
   if (!result) return;
   if (!url) return mostrarToast('Introduce una URL', 'error');
 
-  const normalized = (url.startsWith('http') ? url : `https://${url}`).replace(/\/$/, '');
+  const normalized = (/^https?:\/\//i.test(url) ? url : `https://${url}`).replace(/\/$/, '');
   result.textContent = 'Buscando...';
   try {
     const response = await fetch(`https://api.allorigins.win/raw?url=${encodeURIComponent(`${normalized}/robots.txt`)}`);

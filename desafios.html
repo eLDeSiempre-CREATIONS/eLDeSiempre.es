@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="description" content="Cómo aprender seguridad practicando en laboratorios legales y wargames como OverTheWire: qué enseña cada juego, cómo conectar por SSH o web y cómo resolver n…">
+    <meta name="robots" content="index, follow">
+    <meta property="og:site_name" content="eLDeSiempre">
+    <meta property="og:locale" content="es_ES">
+    <meta property="og:title" content="Desafíos prácticos de ciberseguridad (wargames): cómo aprender resolviéndolos | eLDeSiempre">
+    <meta property="og:description" content="Cómo aprender seguridad practicando en laboratorios legales y wargames como OverTheWire: qué enseña cada juego, cómo conectar por SSH o web y cómo resolver n…">
+    <meta property="og:image" content="https://eldesiempre.es/assets/portada.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:url" content="https://eldesiempre.es/desafios.html">
+    <meta property="og:type" content="article">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@eLDeSiempre_TTV">
+    <meta name="twitter:title" content="Desafíos prácticos de ciberseguridad (wargames): cómo aprender resolviéndolos | eLDeSiempre">
+    <meta name="twitter:description" content="Cómo aprender seguridad practicando en laboratorios legales y wargames como OverTheWire: qué enseña cada juego, cómo conectar por SSH o web y cómo resolver n…">
+    <meta name="twitter:image" content="https://eldesiempre.es/assets/portada.jpg">
+    <meta name="theme-color" content="#090909">
+    <link rel="canonical" href="https://eldesiempre.es/desafios.html">
+    <link rel="alternate" hreflang="es" href="https://eldesiempre.es/desafios.html">
+    <link rel="alternate" hreflang="x-default" href="https://eldesiempre.es/desafios.html">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Inicio",
+              "item": "https://eldesiempre.es/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Guías",
+              "item": "https://eldesiempre.es/guias.html"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Desafíos prácticos de ciberseguridad (wargames): cómo aprender resolviéndolos",
+              "item": "https://eldesiempre.es/desafios.html"
+            }
+          ]
+        },
+        {
+          "@type": "TechArticle",
+          "@id": "https://eldesiempre.es/desafios.html#article",
+          "headline": "Desafíos prácticos de ciberseguridad (wargames): cómo aprender resolviéndolos",
+          "description": "Cómo aprender seguridad practicando en laboratorios legales y wargames como OverTheWire: qué enseña cada juego, cómo conectar por SSH o web y cómo resolver n…",
+          "inLanguage": "es",
+          "isAccessibleForFree": true,
+          "datePublished": "2026-12-29",
+          "dateModified": "2026-12-29",
+          "url": "https://eldesiempre.es/desafios.html",
+          "mainEntityOfPage": "https://eldesiempre.es/desafios.html",
+          "articleSection": "Principiante",
+          "publisher": {
+            "@id": "https://eldesiempre.es/#organization"
+          },
+          "isPartOf": {
+            "@id": "https://eldesiempre.es/#website"
+          }
+        }
+      ]
+    }
+    </script>
+    <title>Desafíos prácticos de ciberseguridad (wargames): cómo aprender resolviéndolos | eLDeSiempre</title>
+    <link rel="icon" type="image/png" href="assets/logo.png">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="manifest" href="manifest.webmanifest">
+</head>
+<body data-page="guia" data-guia-slug="desafios">
+    <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+    <header id="site-header" class="site-header"></header>
+    <div id="site-terminal" class="site-terminal"></div>
+    <main id="main-content" class="container page-main">
+        <nav class="guide-breadcrumbs" aria-label="Migas de pan">
+            <a href="index.html">Inicio</a> <span aria-hidden="true">/</span>
+            <a href="guias.html">Guías</a> <span aria-hidden="true">/</span>
+            <span aria-current="page">Desafíos prácticos de ciberseguridad (wargames): cómo aprender resolviéndolos</span>
+        </nav>
+        <article class="guide-article">
+            <p class="terminal-eyebrow">root@eldesiempre:/guias# <span>cat desafios.md</span></p>
+            <h1 id="guia-titulo" class="guide-title">Desafíos prácticos de ciberseguridad (wargames): cómo aprender resolviéndolos</h1>
+            <span id="guia-nivel" class="badge badge-curso">Principiante</span>
+            <div id="guia-contenido" class="guide-content"><p>Cómo aprender seguridad practicando en laboratorios legales y wargames como OverTheWire: qué enseña cada juego, cómo conectar por SSH o web y cómo resolver n…</p>
+<h2>Fundamentos de Linux/Unix y línea de comandos</h2>
+<h3>Bandit — Wargame OverTheWire</h3>
+<p>The Bandit wargame is aimed at absolute beginners. It will teach the basics needed to be able to play other wargames. If you notice something essential is missing or have ideas for new levels, please let us know! <a href="https://overthewire.org/wargames/bandit" rel="noopener noreferrer" target="_blank">Consultar fuente oficial</a>.</p>
+<p>Área recomendada: Fundamentos de Linux/Unix y línea de comandos. The Bandit wargame is aimed at absolute beginners. It will teach the basics needed to be able to play other wargames. If you notice something essential is missing or have ideas for new levels, please let us know! Último nivel publicado en el índice oficial: 34.</p>
+<p><strong>Cómo empezar:</strong> Conexión SSH al host bandit.labs.overthewire.org, puerto 2220, usuario inicial del nivel 0: bandit0. La contraseña del primer nivel está publicada en la ficha oficial del juego.</p>
+<pre><code>ssh -l bandit0 -p 2220 bandit.labs.overthewire.org</code></pre>
+<h2>Seguridad de aplicaciones web</h2>
+<h3>Natas — Wargame OverTheWire</h3>
+<p>Natas teaches the basics of serverside web-security. <a href="https://overthewire.org/wargames/natas" rel="noopener noreferrer" target="_blank">Consultar fuente oficial</a>.</p>
+<p>Área recomendada: Seguridad de aplicaciones web. Natas teaches the basics of serverside web-security. Último nivel publicado en el índice oficial: 34.</p>
+<p><strong>Cómo empezar:</strong> Conexión SSH al host natas.labs.overthewire.org, usuario inicial del nivel 0: natas0. La contraseña del primer nivel está publicada en la ficha oficial del juego.</p>
+<pre><code>ssh -l natas0 natas.labs.overthewire.org</code></pre>
+<h2>Criptografía aplicada</h2>
+<h3>Krypton — Wargame OverTheWire</h3>
+<p>Área recomendada: Criptografía aplicada. Último nivel publicado en el índice oficial: 6. <a href="https://overthewire.org/wargames/krypton" rel="noopener noreferrer" target="_blank">Consultar fuente oficial</a>.</p>
+<p><strong>Cómo empezar:</strong> Conexión SSH al host krypton.labs.overthewire.org, puerto 2231, usuario inicial del nivel 0: krypton0. La contraseña del primer nivel está publicada en la ficha oficial del juego.</p>
+<pre><code>ssh -l krypton0 -p 2231 krypton.labs.overthewire.org</code></pre>
+<h2>Ingeniería inversa</h2>
+<h3>Leviathan — Wargame OverTheWire</h3>
+<p>Leviathan is a wargame that has been rescued from the demise of intruded.net , previously hosted on leviathan.intruded.net. Big thanks to adc, morla and reth for their help in resurrecting this game! <a href="https://overthewire.org/wargames/leviathan" rel="noopener noreferrer" target="_blank">Consultar fuente oficial</a>.</p>
+<p>Área recomendada: Ingeniería inversa. Leviathan is a wargame that has been rescued from the demise of intruded.net , previously hosted on leviathan.intruded.net. Big thanks to adc, morla and reth for their help in resurrecting this game! Último nivel publicado en el índice oficial: 7.</p>
+<p><strong>Cómo empezar:</strong> Conexión SSH al host leviathan.labs.overthewire.org, puerto 2223, usuario inicial del nivel 0: leviathan0. La contraseña del primer nivel está publicada en la ficha oficial del juego.</p>
+<pre><code>ssh -l leviathan0 -p 2223 leviathan.labs.overthewire.org</code></pre>
+<h2>Iniciación a la explotación binaria e ingeniería inversa</h2>
+<h3>Narnia — Wargame OverTheWire</h3>
+<p>Narnia is a wargame that has been rescued from the demise of intruded.net , previously hosted on narnia.intruded.net. Big thanks to adc, morla and reth for their help in resurrecting this game! <a href="https://overthewire.org/wargames/narnia" rel="noopener noreferrer" target="_blank">Consultar fuente oficial</a>.</p>
+<p>Área recomendada: Iniciación a la explotación binaria e ingeniería inversa. Narnia is a wargame that has been rescued from the demise of intruded.net , previously hosted on narnia.intruded.net. Big thanks to adc, morla and reth for their help in resurrecting this game! Último nivel publicado en el índice oficial: 9.</p>
+<p><strong>Cómo empezar:</strong> Conexión SSH al host narnia.labs.overthewire.org, puerto 2226, usuario inicial del nivel 0: narnia0. La contraseña del primer nivel está publicada en la ficha oficial del juego.</p>
+<pre><code>ssh -l narnia0 -p 2226 narnia.labs.overthewire.org</code></pre>
+<h2>Explotación binaria e ingeniería inversa</h2>
+<h3>Behemoth — Wargame OverTheWire</h3>
+<p>Behemoth is a wargame that has been rescued from the demise of intruded.net , previously hosted on behemoth.intruded.net. Big thanks to adc, morla and reth for their help in resurrecting this game! <a href="https://overthewire.org/wargames/behemoth" rel="noopener noreferrer" target="_blank">Consultar fuente oficial</a>.</p>
+<p>Área recomendada: Explotación binaria e ingeniería inversa. Behemoth is a wargame that has been rescued from the demise of intruded.net , previously hosted on behemoth.intruded.net. Big thanks to adc, morla and reth for their help in resurrecting this game! Último nivel publicado en el índice oficial: 8.</p>
+<p><strong>Cómo empezar:</strong> Conexión SSH al host behemoth.labs.overthewire.org, puerto 2221, usuario inicial del nivel 0: behemoth0. La contraseña del primer nivel está publicada en la ficha oficial del juego.</p>
+<pre><code>ssh -l behemoth0 -p 2221 behemoth.labs.overthewire.org</code></pre>
+<h3>Utumno — Wargame OverTheWire</h3>
+<p>Utumno is a wargame that has been rescued from the demise of intruded.net , previously hosted on utumno.intruded.net. Big thanks to adc, morla and reth for their help in resurrecting this game! <a href="https://overthewire.org/wargames/utumno" rel="noopener noreferrer" target="_blank">Consultar fuente oficial</a>.</p>
+<p>Área recomendada: Explotación binaria e ingeniería inversa. Utumno is a wargame that has been rescued from the demise of intruded.net , previously hosted on utumno.intruded.net. Big thanks to adc, morla and reth for their help in resurrecting this game! Último nivel publicado en el índice oficial: 8.</p>
+<p><strong>Cómo empezar:</strong> Conexión SSH al host utumno.labs.overthewire.org, puerto 2227, usuario inicial del nivel 0: utumno0. La contraseña del primer nivel está publicada en la ficha oficial del juego.</p>
+<pre><code>ssh -l utumno0 -p 2227 utumno.labs.overthewire.org</code></pre>
+<h3>Maze — Wargame OverTheWire</h3>
+<p>Maze is a wargame that has been rescued from the demise of intruded.net , previously hosted on maze.intruded.net. Big thanks to adc, morla and reth for their help in resurrecting this game! <a href="https://overthewire.org/wargames/maze" rel="noopener noreferrer" target="_blank">Consultar fuente oficial</a>.</p>
+<p>Área recomendada: Explotación binaria e ingeniería inversa. Maze is a wargame that has been rescued from the demise of intruded.net , previously hosted on maze.intruded.net. Big thanks to adc, morla and reth for their help in resurrecting this game! Último nivel publicado en el índice oficial: 9.</p>
+<p><strong>Cómo empezar:</strong> Conexión SSH al host maze.labs.overthewire.org, puerto 2225, usuario inicial del nivel 0: maze0. La contraseña del primer nivel está publicada en la ficha oficial del juego.</p>
+<pre><code>ssh -l maze0 -p 2225 maze.labs.overthewire.org</code></pre>
+<h2>Otras referencias prácticas</h2>
+<h3>Vortex — Wargame OverTheWire</h3>
+<p>The Vortex wargame is currently composed of 27 levels. Most files you need are in /vortex/. Special thanks to the many people who have helped setup and maintain this wargame. <a href="https://overthewire.org/wargames/vortex" rel="noopener noreferrer" target="_blank">Consultar fuente oficial</a>.</p>
+<p>The Vortex wargame is currently composed of 27 levels. Most files you need are in /vortex/. Special thanks to the many people who have helped setup and maintain this wargame. Último nivel publicado en el índice oficial: 26.</p>
+<p><strong>Cómo empezar:</strong> Conexión SSH al host vortex.labs.overthewire.org, puerto 2228, usuario inicial del nivel 0: vortex0. La contraseña del primer nivel está publicada en la ficha oficial del juego.</p>
+<pre><code>ssh -l vortex0 -p 2228 vortex.labs.overthewire.org</code></pre>
+<h3>Manpage — Wargame OverTheWire</h3>
+<p>Manpage is a wargame that has been rescued from the demise of intruded.net , previously hosted on manpage.intruded.net. Big thanks to adc, morla and reth for their help in resurrecting this game! <a href="https://overthewire.org/wargames/manpage" rel="noopener noreferrer" target="_blank">Consultar fuente oficial</a>.</p>
+<p>Manpage is a wargame that has been rescued from the demise of intruded.net , previously hosted on manpage.intruded.net. Big thanks to adc, morla and reth for their help in resurrecting this game! Último nivel publicado en el índice oficial: 7.</p>
+<p><strong>Cómo empezar:</strong> Conexión SSH al host manpage.labs.overthewire.org, puerto 2224, usuario inicial del nivel 0: manpage0. La contraseña del primer nivel está publicada en la ficha oficial del juego.</p>
+<pre><code>ssh -l manpage0 -p 2224 manpage.labs.overthewire.org</code></pre>
+<h3>Drifter — Wargame OverTheWire</h3>
+<p>Drifter is a wargame along the lines of Vortex. <a href="https://overthewire.org/wargames/drifter" rel="noopener noreferrer" target="_blank">Consultar fuente oficial</a>.</p>
+<p>Drifter is a wargame along the lines of Vortex. Último nivel publicado en el índice oficial: 15.</p>
+<p><strong>Cómo empezar:</strong> Conexión SSH al host drifter.labs.overthewire.org, puerto 2230, usuario inicial del nivel 0: drifter0. La contraseña del primer nivel está publicada en la ficha oficial del juego.</p>
+<pre><code>ssh -l drifter0 -p 2230 drifter.labs.overthewire.org</code></pre>
+<h3>Formulaone — Wargame OverTheWire</h3>
+<p>FormulaOne is a wargame that has been rescued from the demise of intruded.net , previously hosted on formulaone.intruded.net. <a href="https://overthewire.org/wargames/formulaone" rel="noopener noreferrer" target="_blank">Consultar fuente oficial</a>.</p>
+<p>FormulaOne is a wargame that has been rescued from the demise of intruded.net , previously hosted on formulaone.intruded.net. Último nivel publicado en el índice oficial: 6.</p>
+<p><strong>Cómo empezar:</strong> Conexión SSH al host formulaone.labs.overthewire.org, puerto 2232, usuario inicial del nivel 0: formulaone0. La contraseña del primer nivel está publicada en la ficha oficial del juego.</p>
+<pre><code>ssh -l formulaone0 -p 2232 formulaone.labs.overthewire.org</code></pre>
+<h2>Criterios de práctica segura y verificación</h2>
+<ul>
+<li>Abre cada enlace citado y confirma en la fuente oficial los requisitos, versiones o credenciales iniciales vigentes antes de empezar.</li>
+<li>Practica únicamente en laboratorios, máquinas virtuales propias o sistemas para los que tengas autorización explícita por escrito.</li>
+<li>Anota qué apartados completaste el 2026-12-29 y qué dudas te quedaron, sin publicar credenciales personales ni soluciones privadas de terceros.</li>
+</ul><!-- ANEXOS:INICIO --><!-- ANEXOS:FIN --></div>
+        </article>
+        <section class="guide-related" aria-labelledby="guide-related-title">
+            <h2 id="guide-related-title">Otras guías de ciberseguridad</h2>
+            <ul>
+            <li><a href="seguridad-digital-primeros-pasos.html">Un mapa práctico de seguridad digital</a> <span class="badge badge-curso">Principiante</span></li>
+            <li><a href="cuentas-dispositivos-protegidos.html">Cuentas y dispositivos mejor protegidos</a> <span class="badge badge-curso">Principiante</span></li>
+            <li><a href="linux-administracion-segura.html">Administración segura de un sistema Linux</a> <span class="badge badge-curso">Principiante</span></li>
+            </ul>
+            <p><a href="guias.html">Ver el índice completo de guías →</a></p>
+        </section>
+
+        <!-- FL-RECS:INICIO -->
+        <section class="guide-related free-learning-recs" aria-labelledby="fl-recs-title">
+            <h2 id="fl-recs-title">Cursos y recursos gratuitos recomendados</h2>
+            <p class="free-learning-recs-intro">Formación y práctica gratis relacionada con esta guía; cada tarjeta indica si es 100 % gratis, con cuenta o de nivel gratuito.</p>
+            <div class="grid-cards fl-grid free-learning-recs-grid">
+
+    <a class="card tool-card external-resource-card fl-card"
+      href="https://pwn.college/" target="_blank" rel="noopener noreferrer"
+      data-fl-item-cost="free-signup" data-fl-item-group="labs-desafios"
+      data-fl-item-kind="lab">
+      <span class="fl-card-badges">
+        <span class="fl-badge fl-badge--signup" title="Contenido gratuito; requiere crear una cuenta gratuita.">Gratis con cuenta</span>
+        <span class="fl-meta-tag">Laboratorio · EN</span>
+      </span>
+      <h3>pwn.college — Dojo abierto de sistemas y binarios</h3>
+      <p class="fl-desc">Plataforma educativa abierta y gratuita de Arizona State University para aprender Linux, programación en C, ensamblador, explotación de memoria y seguridad de sistemas.</p>
+      <p class="fl-ideal"><strong>Ideal para:</strong> Práctica profunda de Linux interno y seguridad binaria.</p>
+      <span class="fl-org">Arizona State University</span>
+      <span class="guia-cta">Abrir recurso oficial ↗</span>
+    </a>
+
+    <a class="card tool-card external-resource-card fl-card"
+      href="https://explainshell.com/" target="_blank" rel="noopener noreferrer"
+      data-fl-item-cost="free" data-fl-item-group="herramientas-oficiales"
+      data-fl-item-kind="tool">
+      <span class="fl-card-badges">
+        <span class="fl-badge fl-badge--free" title="Contenido gratuito sin pagar ni suscribirte.">100 % gratis</span>
+        <span class="fl-meta-tag">Herramienta · EN</span>
+      </span>
+      <h3>explainshell — Explicador visual de comandos de consola</h3>
+      <p class="fl-desc">Herramienta web gratuita que descompone comandos de shell y explica qué hace cada flag u opción extrayendo el texto de las páginas man (man pages).</p>
+      <p class="fl-ideal"><strong>Ideal para:</strong> Entender comandos complejos de Linux sin riesgo.</p>
+      <span class="fl-org">explainshell.com</span>
+      <span class="guia-cta">Abrir recurso oficial ↗</span>
+    </a>
+
+    <a class="card tool-card external-resource-card fl-card"
+      href="https://github.com/radareorg/radare2" target="_blank" rel="noopener noreferrer"
+      data-fl-item-cost="free" data-fl-item-group="herramientas-oficiales"
+      data-fl-item-kind="tool">
+      <span class="fl-card-badges">
+        <span class="fl-badge fl-badge--free" title="Contenido gratuito sin pagar ni suscribirte.">100 % gratis</span>
+        <span class="fl-meta-tag">Herramienta · EN</span>
+      </span>
+      <h3>radare2 — Framework de ingeniería inversa UNIX</h3>
+      <p class="fl-desc">Conjunto de herramientas open source y gratuitas de línea de comandos para reversing, análisis estático y dinámico y manipulación de binarios.</p>
+      <p class="fl-ideal"><strong>Ideal para:</strong> Análisis de binarios en Linux con herramientas libres.</p>
+      <span class="fl-org">radare2 (GitHub)</span>
+      <span class="guia-cta">Abrir recurso oficial ↗</span>
+    </a>
+            </div>
+            <p class="free-learning-recs-cta"><a href="herramientas.html">Ver los 105 recursos gratuitos verificados →</a></p>
+        </section>
+        <!-- FL-RECS:FIN -->
+        <div class="page-actions">
+            <a href="guias.html" class="btn-secondary">← Volver a las guías</a>
+            <a href="biblioteca.html" class="btn-secondary">Explorar biblioteca</a>
+        </div>
+    </main>
+    <footer id="site-footer" class="site-footer"></footer>
+    <div id="site-modals"></div>
+    <div id="toast-container" role="status" aria-live="polite"></div>
+    <script type="module" src="js/pages/guia.js"></script>
+</body>
+</html>

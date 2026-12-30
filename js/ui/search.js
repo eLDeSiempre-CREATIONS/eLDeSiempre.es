@@ -1,18 +1,16 @@
-import { CONFIG } from '../core/config.js';
-import { http } from '../core/http.js';
 import { abrirModal } from '../core/modal.js';
 import { $, escapeHTML } from '../core/dom.js';
 import { loadCategoryTree } from '../data/categories.js';
 import { estructuraHerramientas } from '../data/tools-registry.js';
 import { NAV_ITEMS } from '../data/navigation.js';
 import { FREE_LEARNING_ITEMS, FREE_LEARNING_GROUPS } from '../data/free-learning.js';
+import { SITE_INDEX } from '../data/site-index.js';
 import { freeLearningKindLabel } from '../library/render-free-learning.js';
 
-let guidePromise = null;
 let categoryIndexPromise = null;
 
 function buildStaticIndex() {
-  const index = [];
+  const index = [...SITE_INDEX];
 
   NAV_ITEMS.forEach((item) => {
     index.push({ title: item.label, type: 'Sección', description: item.description, url: item.href });
@@ -77,22 +75,7 @@ function loadCategoryIndex() {
   return categoryIndexPromise;
 }
 
-function loadGuides() {
-  if (!guidePromise) {
-    guidePromise = http.get(CONFIG.ENDPOINTS.obtenerGuias, { timeout: 6000 })
-      .then((result) => {
-        const data = Array.isArray(result.data) ? result.data : [];
-        return data.map((guia) => ({
-          title: guia.titulo,
-          type: 'Guía',
-          description: guia.nivel || '',
-          url: `${encodeURIComponent(guia.slug)}.html`,
-        }));
-      })
-      .catch(() => []);
-  }
-  return guidePromise;
-}
+const plain = (text) => String(text || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 
 function renderResults(results, query) {
   const container = $('#global-search-results');
@@ -153,20 +136,18 @@ export function initGlobalSearch() {
       return;
     }
 
-    const [guides, categories] = await Promise.all([loadGuides(), loadCategoryIndex()]);
+    const categories = await loadCategoryIndex();
     if (current !== sequence) return;
 
-    const normalized = query.toLowerCase();
-    const all = [...staticIndex, ...categories, ...guides];
+    const normalized = plain(query);
+    const all = [...staticIndex, ...categories];
     const filtered = all.filter((item) => (
-      item.title.toLowerCase().includes(normalized)
-      || item.description.toLowerCase().includes(normalized)
-      || item.type.toLowerCase().includes(normalized)
+      plain(`${item.title} ${item.description || ''} ${item.type}`).includes(normalized)
     ));
 
     filtered.sort((a, b) => {
-      const aStarts = a.title.toLowerCase().startsWith(normalized) ? 0 : 1;
-      const bStarts = b.title.toLowerCase().startsWith(normalized) ? 0 : 1;
+      const aStarts = plain(a.title).startsWith(normalized) ? 0 : 1;
+      const bStarts = plain(b.title).startsWith(normalized) ? 0 : 1;
       return aStarts - bStarts || a.title.localeCompare(b.title, 'es');
     });
 

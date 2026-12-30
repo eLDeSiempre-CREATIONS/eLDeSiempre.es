@@ -79,6 +79,7 @@ export function renderFooter() {
       </div>
     </div>
     <div class="footer-bottom">
+      <p class="footer-slogan">Donde la seguridad y el conocimiento se encuentran.</p>
       <p class="footer-signature">root@eldesiempre:~# <span>exit 0</span></p>
       <p>&copy; 2026 eLDeSiempre.es · Directorio técnico y cultural en español.</p>
     </div>

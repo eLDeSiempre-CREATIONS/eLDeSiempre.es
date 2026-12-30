@@ -12,7 +12,7 @@ export function renderHeader() {
     </a>
     <nav class="site-nav" id="site-nav" aria-label="Navegación principal">
       ${links}
-      <button class="nav-btn nav-icon-btn" id="nav-search-btn" type="button" aria-label="Buscar en el sitio (Ctrl+K)" title="Buscar (Ctrl+K)">🔍</button>
+      <button class="nav-btn nav-icon-btn" id="nav-search-btn" type="button" aria-label="Buscar en el sitio (Ctrl+K)" title="Buscar (Ctrl+K)">🔍 <span class="nav-search-label">Buscar</span></button>
       <a class="nav-btn btn-login" id="nav-login-btn" href="login.html">Acceder</a>
       <a class="nav-btn" id="nav-perfil-btn" href="perfil.html" hidden>Mi Perfil</a>
       <button class="nav-btn" id="nav-logout-btn" type="button" hidden>Salir</button>

@@ -122,7 +122,46 @@
     <li><strong>Límites éticos:</strong> Realiza mantenimiento solo en sistemas propios o en aquellos para los que tengas autorización explícita. El acceso no autorizado a sistemas ajenos es ilegal y poco ético.</li>
 </ul>
 
-<p>Siguiendo estos pasos, podrás mantener tu servidor Linux seguro y funcional, minimizando los riesgos asociados a ciberataques.</p></div>
+<p>Siguiendo estos pasos, podrás mantener tu servidor Linux seguro y funcional, minimizando los riesgos asociados a ciberataques.</p>
+<!-- ANEXOS:INICIO -->
+<!-- Anexo generado 2027-01-02 -->
+<section class="guide-append" data-anexo-fecha="2027-01-02">
+<h2>Actualización 2027-01-02: Mantenimiento defensivo de Linux: inventario, parches y permisos</h2>
+<h2>Actualización 2027-01-02: Mantenimiento defensivo de Linux: inventario, parches y permisos</h2>
+
+<p>Esta guía actualizada se centra en dos hallazgos recientes que afectan a sistemas Linux y otros entornos de software, proporcionando información valiosa para mejorar la seguridad en estos sistemas. Aprenderás sobre la adición de nuevas vulnerabilidades al catálogo de CISA y cómo estos hallazgos pueden impactar en la seguridad de tu infraestructura.</p>
+
+<h2>1. CISA Adds Four Known Exploited Vulnerabilities to Catalog</h2>
+<p>Esta alerta de CISA destaca cuatro nuevas vulnerabilidades que han sido activamente explotadas. Es crucial estar al tanto de estas amenazas para implementar medidas de seguridad adecuadas.</p>
+<ul>
+<li><strong>URL: </strong><a href="https://www.cisa.gov/news-events/alerts/2026/12/23/cisa-adds-four-known-exploited-vulnerabilities-catalog" rel="noopener noreferrer" target="_blank">https://www.cisa.gov/news-events/alerts/2026/12/23/cisa-adds-four-known-exploited-vulnerabilities-catalog</a></li>
+</ul>
+<p>Esta alerta proporciona información sobre las vulnerabilidades recientemente identificadas y su impacto en la seguridad federal. Es recomendable revisar esta información para identificar si tu sistema Linux está expuesto a estas amenazas.</p>
+<pre><code>sudo apt update
+sudo apt upgrade
+</code></pre>
+<p>Estos comandos permiten actualizar tu sistema y aplicar parches necesarios para mitigar las vulnerabilidades mencionadas.</p>
+
+<h2>2. Inductive Automation Ignition</h2>
+<p>Esta advertencia de CISA se centra en una vulnerabilidad específica de Inductive Automation Ignition, una plataforma de automatización industrial. Es importante conocer esta información para proteger tus sistemas de control industrial.</p>
+<ul>
+<li><strong>URL: </strong><a href="https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-03" rel="noopener noreferrer" target="_blank">https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-03</a></li>
+</ul>
+<p>La alerta describe cómo una vulnerabilidad en Inductive Automation Ignition puede permitir la modificación de registros de base de datos. Es crucial revisar si tu sistema está afectado y tomar medidas para mitigar el riesgo.</p>
+<pre><code>sudo apt update
+sudo apt upgrade
+</code></pre>
+<p>Estos comandos actualizan tu sistema y aplican parches necesarios para proteger contra la vulnerabilidad mencionada.</p>
+
+<h2>Práctica ética y verificación en entornos propios o autorizados</h2>
+<p>Es fundamental practicar la seguridad de manera ética y verificar regularmente la seguridad de tus sistemas en entornos propios o autorizados. Utiliza herramientas de escaneo de vulnerabilidades como <code>nmap</code> para identificar posibles amenazas:</p>
+<pre><code>sudo nmap -sV -p- --script vuln <ip_del_sistema>
+</code></pre>
+<p>Este comando realiza un escaneo completo de puertos y ejecuta scripts de vulnerabilidades para identificar posibles amenazas en tu sistema.</p>
+<p>Además, mantente actualizado con las últimas noticias y advisories de CISA y otras fuentes de seguridad confiables para proteger tus sistemas de Linux y otros entornos de software.</p>
+</section>
+<!-- ANEXOS:FIN -->
+</div>
         </article>
         <section class="guide-related" aria-labelledby="guide-related-title">
             <h2 id="guide-related-title">Otras guías de ciberseguridad</h2>
